@@ -1,0 +1,690 @@
+ngay,so_tien,loai,nguon,mo_ta,phi_san,thue_nop_thay
+2026-01-01,420000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-01-01,32000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-01-02,580000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-01-02,580000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-01-03,580000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-01-03,2020000,ban_hang,tin_nhan,Bán 3 váy công sở – khách chuyển khoản,0,0
+2026-01-04,1040000,ban_hang,san,Đơn sàn SP0001 – 1 áo khoác,83200,15600
+2026-01-04,580000,ban_hang,san,Đơn sàn SP0002 – 2 áo thun,46400,8700
+2026-01-05,580000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-01-05,2500000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-01-06,420000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-01-06,1340000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-01-07,830000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-01-08,1040000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-01-08,500000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-01-09,900000,ban_hang,san,Đơn sàn SP0003 – 2 set đồ bộ,72000,13500
+2026-01-09,830000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-01-11,500000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-01-11,2080000,ban_hang,tien_mat,Bán 2 áo khoác (tiền mặt),0,0
+2026-01-12,450000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-01-12,1120000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-01-12,990000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-01-13,1250000,ban_hang,tien_mat,Bán 3 chân váy (tiền mặt),0,0
+2026-01-14,1340000,ban_hang,san,Đơn sàn SP0004 – 3 set đồ bộ,107200,20100
+2026-01-14,1680000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-01-15,1040000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-01-16,500000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-01-17,990000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-01-17,2080000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-01-18,990000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-01-18,1040000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-01-18,1040000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-01-19,670000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-01-20,290000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-01-21,2020000,ban_hang,san,Đơn sàn SP0005 – 3 váy công sở,161600,30300
+2026-01-21,1340000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-01-22,1490000,ban_hang,san,Đơn sàn SP0006 – 3 áo sơ mi,119200,22350
+2026-01-22,2080000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-01-22,580000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-01-23,1340000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-01-24,580000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-01-25,290000,ban_hang,san,Đơn sàn SP0007 – 1 áo thun,23200,4350
+2026-01-25,900000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-01-26,1120000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-01-26,990000,ban_hang,san,Đơn sàn SP0008 – 2 áo sơ mi,79200,14850
+2026-01-27,290000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-01-27,1680000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-01-28,290000,ban_hang,san,Đơn sàn SP0009 – 1 áo thun,23200,4350
+2026-01-29,450000,ban_hang,san,Đơn sàn SP0010 – 1 set đồ bộ,36000,6750
+2026-01-30,860000,ban_hang,san,Đơn sàn SP0011 – 3 áo thun,68800,12900
+2026-01-30,450000,ban_hang,san,Đơn sàn SP0012 – 1 set đồ bộ,36000,6750
+2026-01-30,560000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-01-31,1340000,ban_hang,san,Đơn sàn SP0013 – 2 váy công sở,107200,20100
+2026-01-31,500000,ban_hang,san,Đơn sàn SP0014 – 1 áo sơ mi,40000,7500
+2026-02-01,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-02-01,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-02-01,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-02-01,21000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-02-02,1950000,ban_hang,san,Đơn sàn SP0015 – 3 áo khoác,156000,29250
+2026-02-02,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-02-02,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-02-02,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-02-03,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-02-03,260000,ban_hang,san,Đơn sàn SP0016 – 1 chân váy,20800,3900
+2026-02-03,360000,ban_hang,san,Đơn sàn SP0017 – 2 áo thun,28800,5400
+2026-02-04,840000,ban_hang,san,Đơn sàn SP0018 – 2 váy công sở,67200,12600
+2026-02-04,350000,ban_hang,san,Đơn sàn SP0019 – 1 quần jean,28000,5250
+2026-02-05,2100000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-02-06,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-02-06,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-02-06,1950000,ban_hang,tien_mat,Bán 3 áo khoác (tiền mặt),0,0
+2026-02-07,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-02-07,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-02-07,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-02-07,840000,ban_hang,san,Đơn sàn SP0020 – 3 set đồ bộ,67200,12600
+2026-02-08,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-02-08,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-02-08,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-02-09,540000,ban_hang,tin_nhan,Bán 3 áo thun – khách chuyển khoản,0,0
+2026-02-09,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-02-09,560000,ban_hang,san,Đơn sàn SP0021 – 2 set đồ bộ,44800,8400
+2026-02-10,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-02-11,280000,ban_hang,san,Đơn sàn SP0022 – 1 set đồ bộ,22400,4200
+2026-02-11,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-02-11,840000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-02-12,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-02-12,310000,ban_hang,san,Đơn sàn SP0023 – 1 áo sơ mi,24800,4650
+2026-02-12,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-02-13,1300000,ban_hang,tien_mat,Bán 2 áo khoác (tiền mặt),0,0
+2026-02-14,700000,ban_hang,san,Đơn sàn SP0024 – 2 quần jean,56000,10500
+2026-02-15,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-02-16,1260000,ban_hang,tin_nhan,Bán 3 váy công sở – khách chuyển khoản,0,0
+2026-02-16,700000,ban_hang,san,Đơn sàn SP0025 – 2 quần jean,56000,10500
+2026-02-17,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-02-17,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-02-18,350000,ban_hang,san,Đơn sàn SP0026 – 1 quần jean,28000,5250
+2026-02-19,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-02-19,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-02-19,360000,ban_hang,san,Đơn sàn SP0027 – 2 áo thun,28800,5400
+2026-02-20,420000,ban_hang,san,Đơn sàn SP0028 – 1 váy công sở,33600,6300
+2026-02-20,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-02-20,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-02-21,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-02-22,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-02-22,180000,ban_hang,san,Đơn sàn SP0029 – 1 áo thun,14400,2700
+2026-02-23,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-02-23,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-02-23,840000,ban_hang,san,Đơn sàn SP0030 – 2 váy công sở,67200,12600
+2026-02-23,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-02-24,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-02-24,350000,ban_hang,san,Đơn sàn SP0031 – 1 quần jean,28000,5250
+2026-02-25,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-02-25,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-02-25,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-02-26,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-02-26,700000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-02-27,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-02-28,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-02-28,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-02-28,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-02-28,310000,ban_hang,san,Đơn sàn SP0032 – 1 áo sơ mi,24800,4650
+2026-03-01,560000,ban_hang,san,Đơn sàn SP0033 – 2 set đồ bộ,44800,8400
+2026-03-01,24000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-03-02,540000,ban_hang,san,Đơn sàn SP0034 – 3 áo thun,43200,8100
+2026-03-02,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-03-02,620000,ban_hang,san,Đơn sàn SP0035 – 2 áo sơ mi,49600,9300
+2026-03-02,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-03-03,780000,ban_hang,tin_nhan,Bán 3 chân váy – khách chuyển khoản,0,0
+2026-03-04,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-03-04,780000,ban_hang,san,Đơn sàn SP0036 – 3 chân váy,62400,11700
+2026-03-05,520000,ban_hang,san,Đơn sàn SP0037 – 2 chân váy,41600,7800
+2026-03-05,2500000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-03-07,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-03-07,700000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-03-07,350000,ban_hang,san,Đơn sàn SP0038 – 1 quần jean,28000,5250
+2026-03-08,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-03-09,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-03-09,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-03-10,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-03-11,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-03-12,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-03-12,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-03-13,420000,ban_hang,san,Đơn sàn SP0039 – 1 váy công sở,33600,6300
+2026-03-13,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-03-13,930000,ban_hang,san,Đơn sàn SP0040 – 3 áo sơ mi,74400,13950
+2026-03-13,520000,ban_hang,san,Đơn sàn SP0041 – 2 chân váy,41600,7800
+2026-03-14,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-03-15,520000,ban_hang,san,Đơn sàn SP0042 – 2 chân váy,41600,7800
+2026-03-16,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-03-16,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-03-16,360000,ban_hang,san,Đơn sàn SP0043 – 2 áo thun,28800,5400
+2026-03-16,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-03-17,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-03-17,310000,ban_hang,san,Đơn sàn SP0044 – 1 áo sơ mi,24800,4650
+2026-03-17,560000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-03-18,650000,ban_hang,san,Đơn sàn SP0045 – 1 áo khoác,52000,9750
+2026-03-18,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-03-18,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-03-19,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-03-19,260000,ban_hang,san,Đơn sàn SP0046 – 1 chân váy,20800,3900
+2026-03-20,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-03-20,1050000,ban_hang,san,Đơn sàn SP0047 – 3 quần jean,84000,15750
+2026-03-20,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-03-21,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-03-22,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-03-22,1300000,ban_hang,san,Đơn sàn SP0048 – 2 áo khoác,104000,19500
+2026-03-24,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-03-24,650000,ban_hang,san,Đơn sàn SP0049 – 1 áo khoác,52000,9750
+2026-03-26,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-03-27,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-03-27,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-03-27,540000,ban_hang,tin_nhan,Bán 3 áo thun – khách chuyển khoản,0,0
+2026-03-28,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-03-28,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-03-28,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-03-29,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-03-29,310000,ban_hang,san,Đơn sàn SP0050 – 1 áo sơ mi,24800,4650
+2026-03-30,260000,ban_hang,san,Đơn sàn SP0051 – 1 chân váy,20800,3900
+2026-03-30,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-03-30,1300000,ban_hang,san,Đơn sàn SP0052 – 2 áo khoác,104000,19500
+2026-03-30,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-03-31,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-03-31,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-04-01,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-04-01,21000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-04-02,650000,ban_hang,san,Đơn sàn SP0053 – 1 áo khoác,52000,9750
+2026-04-02,520000,ban_hang,san,Đơn sàn SP0054 – 2 chân váy,41600,7800
+2026-04-02,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-04-03,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-04-03,1260000,ban_hang,san,Đơn sàn SP0055 – 3 váy công sở,100800,18900
+2026-04-03,650000,ban_hang,san,Đơn sàn SP0056 – 1 áo khoác,52000,9750
+2026-04-03,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-04-04,1050000,ban_hang,san,Đơn sàn SP0057 – 3 quần jean,84000,15750
+2026-04-04,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-04-05,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-04-05,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-04-05,2300000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-04-06,840000,ban_hang,san,Đơn sàn SP0058 – 2 váy công sở,67200,12600
+2026-04-06,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-04-07,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-04-08,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-04-08,540000,ban_hang,san,Đơn sàn SP0059 – 3 áo thun,43200,8100
+2026-04-09,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-04-09,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-04-09,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-04-10,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-04-10,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-04-11,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-04-11,1950000,ban_hang,san,Đơn sàn SP0060 – 3 áo khoác,156000,29250
+2026-04-11,620000,ban_hang,san,Đơn sàn SP0061 – 2 áo sơ mi,49600,9300
+2026-04-11,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-04-12,560000,ban_hang,san,Đơn sàn SP0062 – 2 set đồ bộ,44800,8400
+2026-04-12,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-04-12,840000,ban_hang,san,Đơn sàn SP0063 – 2 váy công sở,67200,12600
+2026-04-12,540000,ban_hang,san,Đơn sàn SP0064 – 3 áo thun,43200,8100
+2026-04-13,360000,ban_hang,san,Đơn sàn SP0065 – 2 áo thun,28800,5400
+2026-04-13,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-04-13,540000,ban_hang,san,Đơn sàn SP0066 – 3 áo thun,43200,8100
+2026-04-15,1950000,ban_hang,san,Đơn sàn SP0067 – 3 áo khoác,156000,29250
+2026-04-15,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-04-16,350000,ban_hang,san,Đơn sàn SP0068 – 1 quần jean,28000,5250
+2026-04-17,650000,ban_hang,san,Đơn sàn SP0069 – 1 áo khoác,52000,9750
+2026-04-17,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-04-18,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-04-19,780000,ban_hang,tin_nhan,Bán 3 chân váy – khách chuyển khoản,0,0
+2026-04-20,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-04-20,260000,ban_hang,san,Đơn sàn SP0070 – 1 chân váy,20800,3900
+2026-04-20,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-04-21,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-04-21,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-04-22,420000,ban_hang,san,Đơn sàn SP0071 – 1 váy công sở,33600,6300
+2026-04-23,1300000,ban_hang,tien_mat,Bán 2 áo khoác (tiền mặt),0,0
+2026-04-23,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-04-23,260000,ban_hang,san,Đơn sàn SP0072 – 1 chân váy,20800,3900
+2026-04-23,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-04-24,650000,ban_hang,san,Đơn sàn SP0073 – 1 áo khoác,52000,9750
+2026-04-24,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-04-25,180000,ban_hang,san,Đơn sàn SP0074 – 1 áo thun,14400,2700
+2026-04-25,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-04-26,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-04-26,650000,ban_hang,san,Đơn sàn SP0075 – 1 áo khoác,52000,9750
+2026-04-26,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-04-27,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-04-28,310000,ban_hang,san,Đơn sàn SP0076 – 1 áo sơ mi,24800,4650
+2026-04-28,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-04-29,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-04-29,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-04-30,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-04-30,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-04-30,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-05-01,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-05-01,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-05-01,25000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-05-02,350000,ban_hang,san,Đơn sàn SP0077 – 1 quần jean,28000,5250
+2026-05-02,840000,ban_hang,san,Đơn sàn SP0078 – 3 set đồ bộ,67200,12600
+2026-05-02,180000,ban_hang,san,Đơn sàn SP0079 – 1 áo thun,14400,2700
+2026-05-02,360000,ban_hang,san,Đơn sàn SP0080 – 2 áo thun,28800,5400
+2026-05-03,310000,ban_hang,san,Đơn sàn SP0081 – 1 áo sơ mi,24800,4650
+2026-05-03,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-05-03,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-05-04,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-05-04,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-05-05,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-05-05,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-05-05,2500000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-05-06,350000,ban_hang,san,Đơn sàn SP0082 – 1 quần jean,28000,5250
+2026-05-06,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-05-07,1950000,ban_hang,san,Đơn sàn SP0083 – 3 áo khoác,156000,29250
+2026-05-08,1300000,ban_hang,san,Đơn sàn SP0084 – 2 áo khoác,104000,19500
+2026-05-09,930000,ban_hang,san,Đơn sàn SP0085 – 3 áo sơ mi,74400,13950
+2026-05-09,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-05-10,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-05-10,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-05-11,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-05-11,650000,ban_hang,san,Đơn sàn SP0086 – 1 áo khoác,52000,9750
+2026-05-11,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-05-12,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-05-12,310000,ban_hang,san,Đơn sàn SP0087 – 1 áo sơ mi,24800,4650
+2026-05-12,350000,ban_hang,san,Đơn sàn SP0088 – 1 quần jean,28000,5250
+2026-05-13,560000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-05-14,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-05-14,930000,ban_hang,san,Đơn sàn SP0089 – 3 áo sơ mi,74400,13950
+2026-05-15,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-05-15,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-05-16,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-05-17,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-05-18,420000,ban_hang,san,Đơn sàn SP0090 – 1 váy công sở,33600,6300
+2026-05-18,560000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-05-19,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-05-19,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-05-20,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-05-20,180000,ban_hang,san,Đơn sàn SP0091 – 1 áo thun,14400,2700
+2026-05-21,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-05-21,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-05-22,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-05-22,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-05-23,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-05-23,1260000,ban_hang,san,Đơn sàn SP0092 – 3 váy công sở,100800,18900
+2026-05-23,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-05-24,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-05-24,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-05-24,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-05-25,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-05-25,310000,ban_hang,san,Đơn sàn SP0093 – 1 áo sơ mi,24800,4650
+2026-05-25,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-05-26,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-05-26,1260000,ban_hang,san,Đơn sàn SP0094 – 3 váy công sở,100800,18900
+2026-05-27,310000,ban_hang,san,Đơn sàn SP0095 – 1 áo sơ mi,24800,4650
+2026-05-27,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-05-28,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-05-28,1260000,ban_hang,san,Đơn sàn SP0096 – 3 váy công sở,100800,18900
+2026-05-29,930000,ban_hang,tien_mat,Bán 3 áo sơ mi (tiền mặt),0,0
+2026-05-29,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-05-29,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-05-30,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-05-30,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-05-31,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-05-31,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-06-01,650000,ban_hang,san,Đơn sàn SP0097 – 1 áo khoác,52000,9750
+2026-06-01,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-06-01,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-06-01,26000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-06-02,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-06-02,540000,ban_hang,tin_nhan,Bán 3 áo thun – khách chuyển khoản,0,0
+2026-06-03,620000,ban_hang,san,Đơn sàn SP0098 – 2 áo sơ mi,49600,9300
+2026-06-04,180000,ban_hang,san,Đơn sàn SP0099 – 1 áo thun,14400,2700
+2026-06-04,780000,ban_hang,san,Đơn sàn SP0100 – 3 chân váy,62400,11700
+2026-06-04,420000,ban_hang,san,Đơn sàn SP0101 – 1 váy công sở,33600,6300
+2026-06-05,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-06-05,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-06-05,700000,ban_hang,san,Đơn sàn SP0102 – 2 quần jean,56000,10500
+2026-06-05,420000,ban_hang,san,Đơn sàn SP0103 – 1 váy công sở,33600,6300
+2026-06-05,1900000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-06-06,700000,ban_hang,san,Đơn sàn SP0104 – 2 quần jean,56000,10500
+2026-06-06,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-06-07,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-06-08,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-06-08,650000,ban_hang,san,Đơn sàn SP0105 – 1 áo khoác,52000,9750
+2026-06-08,350000,ban_hang,san,Đơn sàn SP0106 – 1 quần jean,28000,5250
+2026-06-09,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-06-09,840000,ban_hang,san,Đơn sàn SP0107 – 3 set đồ bộ,67200,12600
+2026-06-09,180000,ban_hang,san,Đơn sàn SP0108 – 1 áo thun,14400,2700
+2026-06-10,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-06-10,700000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-06-11,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-06-13,1050000,ban_hang,san,Đơn sàn SP0109 – 3 quần jean,84000,15750
+2026-06-13,620000,ban_hang,san,Đơn sàn SP0110 – 2 áo sơ mi,49600,9300
+2026-06-14,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-06-14,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-06-14,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-06-15,840000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-06-15,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-06-16,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-06-16,700000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-06-17,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-06-17,310000,ban_hang,san,Đơn sàn SP0111 – 1 áo sơ mi,24800,4650
+2026-06-17,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-06-18,700000,ban_hang,san,Đơn sàn SP0112 – 2 quần jean,56000,10500
+2026-06-18,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-06-18,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-06-19,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-06-19,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-06-20,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-06-20,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-06-21,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-06-21,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-06-21,520000,ban_hang,san,Đơn sàn SP0113 – 2 chân váy,41600,7800
+2026-06-21,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-06-22,520000,ban_hang,san,Đơn sàn SP0114 – 2 chân váy,41600,7800
+2026-06-23,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-06-23,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-06-23,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-06-24,780000,ban_hang,san,Đơn sàn SP0115 – 3 chân váy,62400,11700
+2026-06-24,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-06-25,520000,ban_hang,san,Đơn sàn SP0116 – 2 chân váy,41600,7800
+2026-06-25,1050000,ban_hang,san,Đơn sàn SP0117 – 3 quần jean,84000,15750
+2026-06-25,420000,ban_hang,san,Đơn sàn SP0118 – 1 váy công sở,33600,6300
+2026-06-26,1260000,ban_hang,tin_nhan,Bán 3 váy công sở – khách chuyển khoản,0,0
+2026-06-27,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-06-27,840000,ban_hang,san,Đơn sàn SP0119 – 2 váy công sở,67200,12600
+2026-06-27,780000,ban_hang,san,Đơn sàn SP0120 – 3 chân váy,62400,11700
+2026-06-27,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-06-28,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-06-28,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-06-28,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-06-29,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-06-29,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-06-30,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-06-30,1260000,ban_hang,tin_nhan,Bán 3 váy công sở – khách chuyển khoản,0,0
+2026-06-30,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-06-30,180000,ban_hang,san,Đơn sàn SP0121 – 1 áo thun,14400,2700
+2026-07-01,620000,ban_hang,san,Đơn sàn SP0122 – 2 áo sơ mi,49600,9300
+2026-07-01,20000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-07-02,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-07-02,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-07-02,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-07-03,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-07-03,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-07-04,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-07-04,350000,ban_hang,san,Đơn sàn SP0123 – 1 quần jean,28000,5250
+2026-07-05,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-07-05,700000,ban_hang,san,Đơn sàn SP0124 – 2 quần jean,56000,10500
+2026-07-05,2100000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-07-06,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-07-06,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-07-07,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-07-07,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-07-07,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-07-08,310000,ban_hang,san,Đơn sàn SP0125 – 1 áo sơ mi,24800,4650
+2026-07-08,280000,ban_hang,san,Đơn sàn SP0126 – 1 set đồ bộ,22400,4200
+2026-07-09,420000,ban_hang,san,Đơn sàn SP0127 – 1 váy công sở,33600,6300
+2026-07-09,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-10,360000,ban_hang,san,Đơn sàn SP0128 – 2 áo thun,28800,5400
+2026-07-10,520000,ban_hang,san,Đơn sàn SP0129 – 2 chân váy,41600,7800
+2026-07-10,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-11,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-11,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-12,560000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-07-12,260000,ban_hang,san,Đơn sàn SP0130 – 1 chân váy,20800,3900
+2026-07-13,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-07-13,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-07-14,520000,ban_hang,san,Đơn sàn SP0131 – 2 chân váy,41600,7800
+2026-07-14,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-07-14,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-07-15,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-15,350000,ban_hang,san,Đơn sàn SP0132 – 1 quần jean,28000,5250
+2026-07-16,260000,ban_hang,san,Đơn sàn SP0133 – 1 chân váy,20800,3900
+2026-07-16,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-17,420000,ban_hang,san,Đơn sàn SP0134 – 1 váy công sở,33600,6300
+2026-07-18,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-07-19,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-07-20,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-07-21,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-07-22,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-07-22,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-07-23,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-07-23,780000,ban_hang,tin_nhan,Bán 3 chân váy – khách chuyển khoản,0,0
+2026-07-23,1260000,ban_hang,san,Đơn sàn SP0135 – 3 váy công sở,100800,18900
+2026-07-24,520000,ban_hang,san,Đơn sàn SP0136 – 2 chân váy,41600,7800
+2026-07-24,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-07-24,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-07-25,650000,ban_hang,san,Đơn sàn SP0137 – 1 áo khoác,52000,9750
+2026-07-26,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-07-26,360000,ban_hang,san,Đơn sàn SP0138 – 2 áo thun,28800,5400
+2026-07-27,310000,ban_hang,san,Đơn sàn SP0139 – 1 áo sơ mi,24800,4650
+2026-07-27,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-07-27,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-07-28,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-07-29,280000,ban_hang,san,Đơn sàn SP0140 – 1 set đồ bộ,22400,4200
+2026-07-29,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-07-30,1950000,ban_hang,san,Đơn sàn SP0141 – 3 áo khoác,156000,29250
+2026-07-30,1260000,ban_hang,tien_mat,Bán 3 váy công sở (tiền mặt),0,0
+2026-07-31,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-07-31,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-07-31,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-07-31,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-08-01,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-08-01,1300000,ban_hang,san,Đơn sàn SP0142 – 2 áo khoác,104000,19500
+2026-08-01,26000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-08-03,310000,ban_hang,san,Đơn sàn SP0143 – 1 áo sơ mi,24800,4650
+2026-08-04,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-08-04,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-08-05,1300000,ban_hang,san,Đơn sàn SP0144 – 2 áo khoác,104000,19500
+2026-08-05,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-08-05,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-08-05,1800000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-08-06,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-08-06,650000,ban_hang,san,Đơn sàn SP0145 – 1 áo khoác,52000,9750
+2026-08-07,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-08-07,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-08-08,420000,ban_hang,san,Đơn sàn SP0146 – 1 váy công sở,33600,6300
+2026-08-08,180000,ban_hang,san,Đơn sàn SP0147 – 1 áo thun,14400,2700
+2026-08-08,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-08-09,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-08-09,540000,ban_hang,tin_nhan,Bán 3 áo thun – khách chuyển khoản,0,0
+2026-08-10,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-08-10,650000,ban_hang,san,Đơn sàn SP0148 – 1 áo khoác,52000,9750
+2026-08-11,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-08-11,520000,ban_hang,san,Đơn sàn SP0149 – 2 chân váy,41600,7800
+2026-08-12,840000,ban_hang,san,Đơn sàn SP0150 – 3 set đồ bộ,67200,12600
+2026-08-12,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-08-12,280000,ban_hang,san,Đơn sàn SP0151 – 1 set đồ bộ,22400,4200
+2026-08-13,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-08-13,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-08-13,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-08-14,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-08-14,840000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-08-14,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-08-15,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-08-15,1950000,ban_hang,tien_mat,Bán 3 áo khoác (tiền mặt),0,0
+2026-08-15,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-08-16,780000,ban_hang,san,Đơn sàn SP0152 – 3 chân váy,62400,11700
+2026-08-16,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-08-17,180000,ban_hang,san,Đơn sàn SP0153 – 1 áo thun,14400,2700
+2026-08-17,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-08-17,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-08-18,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-08-18,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-08-19,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-08-19,280000,ban_hang,san,Đơn sàn SP0154 – 1 set đồ bộ,22400,4200
+2026-08-20,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-08-21,840000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-08-21,360000,ban_hang,san,Đơn sàn SP0155 – 2 áo thun,28800,5400
+2026-08-22,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-08-22,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-08-23,260000,ban_hang,san,Đơn sàn SP0156 – 1 chân váy,20800,3900
+2026-08-23,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-08-24,520000,ban_hang,san,Đơn sàn SP0157 – 2 chân váy,41600,7800
+2026-08-24,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-08-24,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-08-25,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-08-25,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-08-25,310000,ban_hang,san,Đơn sàn SP0158 – 1 áo sơ mi,24800,4650
+2026-08-26,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-08-27,520000,ban_hang,san,Đơn sàn SP0159 – 2 chân váy,41600,7800
+2026-08-27,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-08-28,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-08-29,540000,ban_hang,tin_nhan,Bán 3 áo thun – khách chuyển khoản,0,0
+2026-08-29,840000,ban_hang,san,Đơn sàn SP0160 – 3 set đồ bộ,67200,12600
+2026-08-30,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-08-30,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-08-31,260000,ban_hang,san,Đơn sàn SP0161 – 1 chân váy,20800,3900
+2026-09-01,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-09-01,22000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-09-02,780000,ban_hang,tien_mat,Bán 3 chân váy (tiền mặt),0,0
+2026-09-03,780000,ban_hang,san,Đơn sàn SP0162 – 3 chân váy,62400,11700
+2026-09-03,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-09-03,840000,ban_hang,tin_nhan,Bán 3 set đồ bộ – khách chuyển khoản,0,0
+2026-09-04,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-09-04,180000,ban_hang,san,Đơn sàn SP0163 – 1 áo thun,14400,2700
+2026-09-04,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-09-05,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-09-05,350000,ban_hang,san,Đơn sàn SP0164 – 1 quần jean,28000,5250
+2026-09-05,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-09-05,1700000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-09-06,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-09-06,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-09-06,620000,ban_hang,san,Đơn sàn SP0165 – 2 áo sơ mi,49600,9300
+2026-09-07,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-09-07,780000,ban_hang,san,Đơn sàn SP0166 – 3 chân váy,62400,11700
+2026-09-08,260000,ban_hang,san,Đơn sàn SP0167 – 1 chân váy,20800,3900
+2026-09-08,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-09-08,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-09-09,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-09-09,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-09-09,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-09-10,180000,ban_hang,san,Đơn sàn SP0168 – 1 áo thun,14400,2700
+2026-09-10,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-09-10,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-09-11,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-09-11,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-09-12,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-09-12,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-09-12,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-09-12,360000,ban_hang,tin_nhan,Bán 2 áo thun – khách chuyển khoản,0,0
+2026-09-13,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-09-13,560000,ban_hang,san,Đơn sàn SP0169 – 2 set đồ bộ,44800,8400
+2026-09-13,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-09-14,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-09-15,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-09-15,620000,ban_hang,san,Đơn sàn SP0170 – 2 áo sơ mi,49600,9300
+2026-09-16,650000,ban_hang,san,Đơn sàn SP0171 – 1 áo khoác,52000,9750
+2026-09-16,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-09-16,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-09-16,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-09-17,840000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-09-18,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-09-19,620000,ban_hang,san,Đơn sàn SP0172 – 2 áo sơ mi,49600,9300
+2026-09-19,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-09-19,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-09-20,930000,ban_hang,tin_nhan,Bán 3 áo sơ mi – khách chuyển khoản,0,0
+2026-09-20,310000,ban_hang,san,Đơn sàn SP0173 – 1 áo sơ mi,24800,4650
+2026-09-21,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-09-21,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-09-21,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-09-21,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-09-22,420000,ban_hang,san,Đơn sàn SP0174 – 1 váy công sở,33600,6300
+2026-09-22,350000,ban_hang,san,Đơn sàn SP0175 – 1 quần jean,28000,5250
+2026-09-22,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-09-23,620000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-09-23,420000,ban_hang,san,Đơn sàn SP0176 – 1 váy công sở,33600,6300
+2026-09-23,1260000,ban_hang,san,Đơn sàn SP0177 – 3 váy công sở,100800,18900
+2026-09-24,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-09-24,350000,ban_hang,tin_nhan,Bán 1 quần jean – khách chuyển khoản,0,0
+2026-09-25,650000,ban_hang,san,Đơn sàn SP0178 – 1 áo khoác,52000,9750
+2026-09-25,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-09-26,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-09-26,280000,ban_hang,san,Đơn sàn SP0179 – 1 set đồ bộ,22400,4200
+2026-09-26,840000,ban_hang,san,Đơn sàn SP0180 – 2 váy công sở,67200,12600
+2026-09-27,540000,ban_hang,tien_mat,Bán 3 áo thun (tiền mặt),0,0
+2026-09-27,350000,ban_hang,san,Đơn sàn SP0181 – 1 quần jean,28000,5250
+2026-09-28,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-09-28,180000,ban_hang,san,Đơn sàn SP0182 – 1 áo thun,14400,2700
+2026-09-29,310000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-09-30,700000,ban_hang,san,Đơn sàn SP0183 – 2 quần jean,56000,10500
+2026-10-01,910000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-10-01,23000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-10-02,760000,ban_hang,san,Đơn sàn SP0184 – 3 áo thun,60800,11400
+2026-10-02,360000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-10-02,430000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-10-02,430000,ban_hang,san,Đơn sàn SP0185 – 1 áo sơ mi,34400,6450
+2026-10-03,590000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-10-04,760000,ban_hang,san,Đơn sàn SP0186 – 3 áo thun,60800,11400
+2026-10-04,1760000,ban_hang,tien_mat,Bán 3 váy công sở (tiền mặt),0,0
+2026-10-04,870000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-10-05,870000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-10-05,2000000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-10-06,590000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-10-06,590000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-10-06,1760000,ban_hang,tien_mat,Bán 3 váy công sở (tiền mặt),0,0
+2026-10-06,390000,ban_hang,san,Đơn sàn SP0187 – 1 set đồ bộ,31200,5850
+2026-10-07,430000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-10-07,1180000,ban_hang,tin_nhan,Bán 2 váy công sở – khách chuyển khoản,0,0
+2026-10-07,360000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-10-08,730000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-10-09,430000,ban_hang,tin_nhan,Bán 1 áo sơ mi – khách chuyển khoản,0,0
+2026-10-10,910000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-10-10,870000,ban_hang,tien_mat,Bán 2 áo sơ mi (tiền mặt),0,0
+2026-10-10,360000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-10-11,250000,ban_hang,san,Đơn sàn SP0188 – 1 áo thun,20000,3750
+2026-10-11,780000,ban_hang,san,Đơn sàn SP0189 – 2 set đồ bộ,62400,11700
+2026-10-11,980000,ban_hang,san,Đơn sàn SP0190 – 2 quần jean,78400,14700
+2026-10-11,390000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-10-12,430000,ban_hang,san,Đơn sàn SP0191 – 1 áo sơ mi,34400,6450
+2026-10-12,870000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-10-12,250000,ban_hang,san,Đơn sàn SP0192 – 1 áo thun,20000,3750
+2026-10-14,560000,ban_hang,tien_mat,Bán 2 set đồ bộ (tiền mặt),0,0
+2026-10-14,420000,ban_hang,tin_nhan,Bán 1 váy công sở – khách chuyển khoản,0,0
+2026-10-15,700000,ban_hang,san,Đơn sàn SP0193 – 2 quần jean,56000,10500
+2026-10-16,780000,ban_hang,tien_mat,Bán 3 chân váy (tiền mặt),0,0
+2026-10-17,560000,ban_hang,tin_nhan,Bán 2 set đồ bộ – khách chuyển khoản,0,0
+2026-10-17,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-10-18,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-10-18,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-10-18,350000,ban_hang,tien_mat,Bán 1 quần jean (tiền mặt),0,0
+2026-10-19,280000,ban_hang,san,Đơn sàn SP0194 – 1 set đồ bộ,22400,4200
+2026-10-20,520000,ban_hang,tien_mat,Bán 2 chân váy (tiền mặt),0,0
+2026-10-20,310000,ban_hang,san,Đơn sàn SP0195 – 1 áo sơ mi,24800,4650
+2026-10-21,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-10-21,650000,ban_hang,san,Đơn sàn SP0196 – 1 áo khoác,52000,9750
+2026-10-22,1050000,ban_hang,tin_nhan,Bán 3 quần jean – khách chuyển khoản,0,0
+2026-10-24,620000,ban_hang,san,Đơn sàn SP0197 – 2 áo sơ mi,49600,9300
+2026-10-24,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-10-24,260000,ban_hang,tin_nhan,Bán 1 chân váy – khách chuyển khoản,0,0
+2026-10-24,1950000,ban_hang,tin_nhan,Bán 3 áo khoác – khách chuyển khoản,0,0
+2026-10-25,180000,ban_hang,tin_nhan,Bán 1 áo thun – khách chuyển khoản,0,0
+2026-10-25,840000,ban_hang,tien_mat,Bán 3 set đồ bộ (tiền mặt),0,0
+2026-10-26,620000,ban_hang,tin_nhan,Bán 2 áo sơ mi – khách chuyển khoản,0,0
+2026-10-26,310000,ban_hang,tien_mat,Bán 1 áo sơ mi (tiền mặt),0,0
+2026-10-26,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-10-26,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-10-27,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-10-27,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-10-27,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-10-27,1050000,ban_hang,tien_mat,Bán 3 quần jean (tiền mặt),0,0
+2026-10-28,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-10-28,560000,ban_hang,san,Đơn sàn SP0198 – 2 set đồ bộ,44800,8400
+2026-10-28,650000,ban_hang,tin_nhan,Bán 1 áo khoác – khách chuyển khoản,0,0
+2026-10-28,700000,ban_hang,tin_nhan,Bán 2 quần jean – khách chuyển khoản,0,0
+2026-10-29,520000,ban_hang,tin_nhan,Bán 2 chân váy – khách chuyển khoản,0,0
+2026-10-29,1300000,ban_hang,tin_nhan,Bán 2 áo khoác – khách chuyển khoản,0,0
+2026-10-29,1260000,ban_hang,tin_nhan,Bán 3 váy công sở – khách chuyển khoản,0,0
+2026-10-30,280000,ban_hang,tin_nhan,Bán 1 set đồ bộ – khách chuyển khoản,0,0
+2026-10-30,650000,ban_hang,tien_mat,Bán 1 áo khoác (tiền mặt),0,0
+2026-10-31,560000,ban_hang,san,Đơn sàn SP0199 – 2 set đồ bộ,44800,8400
+2026-11-01,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-11-01,700000,ban_hang,tien_mat,Bán 2 quần jean (tiền mặt),0,0
+2026-11-01,420000,ban_hang,tien_mat,Bán 1 váy công sở (tiền mặt),0,0
+2026-11-01,180000,ban_hang,tien_mat,Bán 1 áo thun (tiền mặt),0,0
+2026-11-01,24000000,nhap_hang,tin_nhan,Nhập hàng chợ Tân Bình,0,0
+2026-11-02,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-11-02,650000,ban_hang,san,Đơn sàn SP0200 – 1 áo khoác,52000,9750
+2026-11-03,780000,ban_hang,san,Đơn sàn SP0201 – 3 chân váy,62400,11700
+2026-11-04,1260000,ban_hang,tien_mat,Bán 3 váy công sở (tiền mặt),0,0
+2026-11-04,280000,ban_hang,san,Đơn sàn SP0202 – 1 set đồ bộ,22400,4200
+2026-11-04,280000,ban_hang,san,Đơn sàn SP0203 – 1 set đồ bộ,22400,4200
+2026-11-05,650000,ban_hang,san,Đơn sàn SP0204 – 1 áo khoác,52000,9750
+2026-11-05,780000,ban_hang,san,Đơn sàn SP0205 – 3 chân váy,62400,11700
+2026-11-05,840000,ban_hang,san,Đơn sàn SP0206 – 2 váy công sở,67200,12600
+2026-11-05,1500000,nhap_hang,tin_nhan,Phí ship + túi đóng gói,0,0
+2026-11-06,360000,ban_hang,tien_mat,Bán 2 áo thun (tiền mặt),0,0
+2026-11-06,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-11-07,280000,ban_hang,tien_mat,Bán 1 set đồ bộ (tiền mặt),0,0
+2026-11-07,1950000,ban_hang,tien_mat,Bán 3 áo khoác (tiền mặt),0,0
+2026-11-07,260000,ban_hang,tien_mat,Bán 1 chân váy (tiền mặt),0,0
+2026-11-08,1950000,ban_hang,tien_mat,Bán 3 áo khoác (tiền mặt),0,0
+2026-11-08,930000,ban_hang,san,Đơn sàn SP0207 – 3 áo sơ mi,74400,13950
+2026-11-09,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0
+2026-11-09,840000,ban_hang,tien_mat,Bán 2 váy công sở (tiền mặt),0,0

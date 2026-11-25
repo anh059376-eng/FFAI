@@ -1,0 +1,19 @@
+# Bí mật: không bao giờ commit
+.env
+.env.*
+*.pem
+*.key
+supabase/.temp/
+supabase/.branches/
+
+# Netlify / công cụ
+.netlify/
+node_modules/
+__pycache__/
+*.pyc
+
+# Ảnh chụp từ test, file tạm
+tests/out/
+*.log
+.DS_Store
+Thumbs.db

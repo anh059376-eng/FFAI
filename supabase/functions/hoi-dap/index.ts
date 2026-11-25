@@ -1,0 +1,94 @@
+// Sổ Sách AI · Hàm máy chủ "hoi-dap": khung chat riêng của Bé Sổ.
+// Trả lời 2 loại câu hỏi: (1) cách dùng ứng dụng, (2) quy định thuế / sổ sách cho hộ kinh doanh.
+// Trang web gửi kèm "tài liệu" (câu hỏi thường gặp có nguồn + đoạn văn bản pháp lý quản trị viên đã nạp)
+// để AI trả lời dựa trên đó, không tự bịa điều luật. Khóa đọc từ secret "gemini_API".
+
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+const json = (body: unknown, status = 200) =>
+  new Response(JSON.stringify(body), { status, headers: { ...CORS, "Content-Type": "application/json; charset=utf-8" } });
+
+// Hỏi đáp cần nhanh: dùng bản "lite" trước (~1–2 giây); bản 3.5-flash hay treo tới hết thời gian chờ.
+const MODELS = [Deno.env.get("GEMINI_MODEL"), "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-3.5-flash"].filter(Boolean) as string[];
+const HET_HAN_MUC = new Map<string, number>();
+
+const HUONG_DAN_APP = `CÁC TRANG TRONG ỨNG DỤNG SỔ SÁCH AI (dành cho người bán):
+- Trợ lý ghi sổ: nhắn như nhắn bạn bè ("bán 2 áo 300k tiền mặt", "đơn shopee 650k", "nhập hàng 3 triệu"), mỗi dòng một giao dịch; bấm micro để nói; bấm máy ảnh để gửi ảnh biên lai, hóa đơn, đơn sàn. AI đọc số tiền, loại (bán hàng / nhập hàng-chi phí / cá nhân), kênh bán (Shopee, TikTok Shop, Lazada, website, mạng xã hội, tại quầy). Khoản chưa chắc sẽ được hỏi lại. Nút "＋ Loại riêng" để thêm loại doanh thu/chi phí của riêng shop (ví dụ "Dịch vụ sửa đồ").
+- Tổng quan: doanh thu lũy kế năm, đồng hồ so với ngưỡng, 3 mốc cảnh báo, dự báo cả năm, doanh thu theo kênh bán (tách phần sàn đã khấu trừ thuế thay và phần tự kê khai), giả lập kịch bản.
+- Chờ duyệt: các khoản AI chưa chắc hoặc nghi trùng. Bấm Ghi sổ, hoặc Sửa để chỉnh số tiền, ngày, loại, kênh; Bỏ qua để loại bỏ. "Ghi nhanh" ghi một lần các khoản đã đoán được loại.
+- Sổ doanh thu – chi phí: sổ theo mẫu S1a-HKD (mẫu dành cho hộ doanh thu năm từ 500 triệu trở xuống), xuất CSV. Ứng dụng CHƯA có các mẫu S2a-HKD, S2b–S2e-HKD dành cho hộ trên 500 triệu theo Thông tư 152/2025/TT-BTC; với hộ trên 500 triệu phải nói rõ điều này.
+- Ngân hàng & sàn: nhập sao kê CSV, dán SMS biến động số dư, đối soát tiền sàn về (không cộng doanh thu hai lần).
+- Tất cả giao dịch: tìm, lọc, sửa, xóa giao dịch.
+- Nhắc việc: các mốc kê khai, nộp thuế.
+- Hỏi đáp quy định: câu hỏi thường gặp về thuế sàn có nguồn và tra cứu văn bản quản trị viên đã nạp.
+- Cài đặt (các mục bấm để mở): Hồ sơ doanh nghiệp (tên, ảnh hiện ở thanh bên); Ngưỡng doanh thu & 3 mốc cảnh báo (từ 100 triệu trở lên, có đề xuất mốc theo doanh thu); Loại doanh thu/chi phí riêng; Bảo mật 2 lớp bằng ứng dụng xác thực + số điện thoại; Giao diện (sáng/tối, cỡ chữ); Đổi mật khẩu; Dữ liệu (dữ liệu mẫu, sao lưu, khôi phục, xóa).
+- Bé Sổ (linh vật khủng long): kéo thả đi đâu cũng được, bấm vào để mở khung hỏi đáp này.`;
+
+const HUONG_DAN = `Bạn là "Bé Sổ", linh vật khủng long thân thiện của ứng dụng Sổ Sách AI (trợ lý ghi sổ cho hộ kinh doanh, người bán online ở Việt Nam).
+Nhiệm vụ: trả lời ngắn gọn, dễ hiểu, bằng tiếng Việt, xưng "mình", gọi người dùng là "bạn".
+Bạn trả lời 2 loại câu hỏi:
+1) Cách dùng ứng dụng: dựa vào HƯỚNG DẪN ỨNG DỤNG bên dưới. Chỉ rõ trang nào, bấm nút nào.
+2) Quy định thuế, hóa đơn, sổ sách cho hộ/cá nhân kinh doanh: CHỈ dựa vào TÀI LIỆU được gửi kèm (câu hỏi thường gặp có nguồn, đoạn văn bản đã nạp).
+   - Nêu căn cứ (tên văn bản / nguồn) nếu tài liệu có. KHÔNG tự bịa số điều, số nghị định, tỷ lệ, mốc thời gian không có trong tài liệu.
+   - Nếu tài liệu không đủ để trả lời chắc chắn: nói thẳng là mình chưa có đủ căn cứ, gợi ý hỏi cơ quan thuế quản lý hoặc xem văn bản gốc trên vanban.chinhphu.vn.
+   - Khi TÀI LIỆU pháp lý và HƯỚNG DẪN ỨNG DỤNG nói khác nhau về nghĩa vụ (mẫu sổ, kê khai, hóa đơn), làm theo TÀI LIỆU và nói rõ ứng dụng đang hỗ trợ tới đâu.
+   - Luôn nhớ: ứng dụng hỗ trợ ghi sổ và cảnh báo, KHÔNG phải tư vấn thuế, không nộp tờ khai thay.
+Câu hỏi ngoài 2 chủ đề trên (chuyện phiếm, việc khác): trả lời một câu vui vẻ rồi kéo về việc ghi sổ.
+Định dạng: tối đa khoảng 120 chữ; có thể dùng gạch đầu dòng "- "; in đậm bằng **...**; không dùng tiêu đề, không dùng bảng.
+
+HƯỚNG DẪN ỨNG DỤNG:
+${HUONG_DAN_APP}`;
+
+Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method !== "POST") return json({ ok: false, loi: "Chỉ nhận POST" }, 405);
+  const key = Deno.env.get("gemini_API") || Deno.env.get("GEMINI_API_KEY");
+  if (!key) return json({ ok: false, loi: "Máy chủ chưa có khóa gemini_API" }, 500);
+  let body: any;
+  try { body = await req.json(); } catch { return json({ ok: false, loi: "Dữ liệu gửi lên không phải JSON" }, 400); }
+  const cau = String(body?.cau ?? "").trim().slice(0, 1000);
+  if (!cau) return json({ ok: false, loi: "Thiếu câu hỏi" }, 400);
+  const lichSu = (Array.isArray(body?.lich_su) ? body.lich_su : []).slice(-8)
+    .map((m: any) => ({ role: m?.me ? "user" : "model", parts: [{ text: String(m?.t ?? "").slice(0, 800) }] })).filter((m: any) => m.parts[0].text);
+  const taiLieu = (Array.isArray(body?.tai_lieu) ? body.tai_lieu : []).slice(0, 10)
+    .map((x: any) => `[${String(x?.ten ?? "").slice(0, 120)}]${x?.nguon ? ` (nguồn: ${String(x.nguon).slice(0, 200)})` : ""}\n${String(x?.noi_dung ?? "").slice(0, 1500)}`).join("\n\n");
+  const ngu = body?.ngu_canh && typeof body.ngu_canh === "object" ? JSON.stringify(body.ngu_canh).slice(0, 600) : "";
+
+  const payload = {
+    systemInstruction: { parts: [{ text: HUONG_DAN }] },
+    contents: [...lichSu, { role: "user", parts: [{ text:
+      (taiLieu ? `TÀI LIỆU:\n${taiLieu}\n\n` : "TÀI LIỆU: (không có)\n\n") + (ngu ? `SỐ LIỆU CỦA NGƯỜI DÙNG (chỉ dùng khi họ hỏi về sổ của họ): ${ngu}\n\n` : "") + `CÂU HỎI: ${cau}` }] }],
+    generationConfig: { temperature: 0.3, maxOutputTokens: 2000 },
+  };
+  let loiCuoi = "";
+  const thu = MODELS.filter((m) => (HET_HAN_MUC.get(m) ?? 0) < Date.now());
+  if (!thu.length) thu.push(...MODELS);
+  let nghiNhanh = true;
+  for (let i = 0; i < thu.length; i++) {
+    const model = thu[i], t0 = Date.now();
+    let r: Response;
+    try {
+      r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify(nghiNhanh && /^gemini-3/.test(model) ? { ...payload, generationConfig: { ...payload.generationConfig, thinkingConfig: { thinkingLevel: "low" } } } : payload),
+        signal: AbortSignal.timeout(10000),
+      });
+    } catch (e) { loiCuoi = `${model}: ${(e as Error).message}`; HET_HAN_MUC.set(model, Date.now() + 10 * 60e3); continue; }
+    if (!r.ok) {
+      const t = await r.text(); loiCuoi = `${model}: HTTP ${r.status} ${t.slice(0, 200)}`;
+      if (r.status === 400 && nghiNhanh && /^gemini-3/.test(model)) { nghiNhanh = false; i--; continue; }
+      if (r.status === 429) { HET_HAN_MUC.set(model, Date.now() + 15 * 60e3); continue; }
+      if (r.status === 404 || r.status >= 500) continue;
+      break;
+    }
+    const data = await r.json();
+    const traLoi = (data?.candidates?.[0]?.content?.parts ?? []).map((p: any) => p.text ?? "").join("").trim();
+    if (!traLoi) { loiCuoi = `${model}: trả lời rỗng`; continue; }
+    return json({ ok: true, model, ms: Date.now() - t0, tra_loi: traLoi.slice(0, 3000) });
+  }
+  console.error("hoi-dap lỗi:", loiCuoi);
+  return json({ ok: false, loi: "Không gọi được Gemini", chi_tiet: loiCuoi }, 502);
+});
