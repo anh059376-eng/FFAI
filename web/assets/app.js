@@ -701,8 +701,9 @@ const PAGES_ADMIN=[["quan-tri","shield","Bảng điều khiển","Quản trị"]
   ["nhat-ky","clip","Nhật ký","Quản trị"]];
 const cho = () => S.tx.filter(t=>t.tt==="cho_duyet"||t.tt==="trung");
 // Giao diện: sáng/tối + cỡ chữ, lưu trên máy
-let GD={theme:"auto",fs:1}; try{ GD={...GD,...JSON.parse(localStorage.getItem("sosach_gd")||"{}")}; }catch(_){}
-function apGiaoDien(){ const r=document.documentElement; if(GD.theme==="auto") delete r.dataset.theme; else r.dataset.theme=GD.theme; r.style.setProperty("--fs",GD.fs); }
+const MAU_CHU_DAO=[["xanh","Xanh dương","#2667FF","#BDE0FE"],["tim","Tím","#6A4FE0","#DCD3FF"],["la","Xanh lá","#18874F","#C7EDD7"],["cam","Cam đào","#D4562A","#FFD9C7"],["hong","Hồng","#C93A72","#FFD3E3"],["xam","Xám than","#3F4A5A","#DDE1E7"]];
+let GD={theme:"auto",fs:1,mau:"xanh"}; try{ GD={...GD,...JSON.parse(localStorage.getItem("sosach_gd")||"{}")}; }catch(_){}
+function apGiaoDien(){ const r=document.documentElement; if(GD.theme==="auto") delete r.dataset.theme; else r.dataset.theme=GD.theme; r.style.setProperty("--fs",GD.fs); if(!GD.mau||GD.mau==="xanh"||!MAU_CHU_DAO.some(m=>m[0]===GD.mau)) delete r.dataset.mau; else r.dataset.mau=GD.mau; }
 function luuGD(){ try{ localStorage.setItem("sosach_gd",JSON.stringify(GD)); }catch(_){} apGiaoDien(); }
 function laToi(){ return GD.theme==="dark"||(GD.theme==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches); }
 apGiaoDien();
@@ -932,7 +933,8 @@ function pCaiDat(){
    muc("nguong","trend","Ngưỡng doanh thu & mốc cảnh báo",`${gon(S.cfg.nguong)}/năm · mốc ${mocCB().map(m=>Math.round(m*100)).join("/")}%`,ruot(nguongCard()))+
    muc("loai","box","Loại doanh thu / chi phí riêng",loaiRieng().length?loaiRieng().map(r=>esc(r.ten)).join(", "):"Chưa có loại riêng",ruot(loaiRiengCard()))+
    muc("bao-mat","lock","Bảo mật 2 lớp & số điện thoại",(LA_DEMO?"Chỉ có trên bản chính":bat?"Đang bật":"Đang tắt")+(S.cfg.sdt?" · "+esc(S.cfg.sdt):""),ruot(baoMatCard()))+
-   muc("giao-dien","eye","Giao diện","Sáng / tối · cỡ chữ "+Math.round(GD.fs*100)+"%",`<div class="fld"><label>Chế độ màu</label><div class="seg">${[["auto","Theo máy"],["light","Sáng"],["dark","Tối"]].map(([k,t])=>`<button class="btn sm ${GD.theme===k?"pri":"ghost"}" data-gdtheme="${k}" aria-pressed="${GD.theme===k}">${t}</button>`).join("")}</div></div>
+   muc("giao-dien","eye","Giao diện","Sáng / tối · màu "+((MAU_CHU_DAO.find(m=>m[0]===GD.mau)||MAU_CHU_DAO[0])[1].toLowerCase())+" · cỡ chữ "+Math.round(GD.fs*100)+"%",`<div class="fld"><label>Chế độ màu</label><div class="seg">${[["auto","Theo máy"],["light","Sáng"],["dark","Tối"]].map(([k,t])=>`<button class="btn sm ${GD.theme===k?"pri":"ghost"}" data-gdtheme="${k}" aria-pressed="${GD.theme===k}">${t}</button>`).join("")}</div></div>
+     <div class="fld" style="margin-top:12px"><label>Màu chủ đạo</label><div class="mauchon">${MAU_CHU_DAO.map(([k,t,c1,c2])=>`<button type="button" data-gdmau="${k}" aria-pressed="${(GD.mau||"xanh")===k}" title="${t}"><i style="background:linear-gradient(135deg,${c2} 0 50%,${c1} 50% 100%)"></i>${t}</button>`).join("")}</div><p class="sub" style="margin-top:6px">Màu nền và nút bấm đổi theo, dùng được cả ở chế độ sáng và tối. Lựa chọn lưu trên máy này.</p></div>
      <div class="fld" style="margin-top:12px"><label>Cỡ chữ toàn trang</label><div class="seg">${[[.9,"Nhỏ"],[1,"Vừa"],[1.12,"Lớn"],[1.25,"Rất lớn"],[1.4,"Cực lớn"]].map(([k,t])=>`<button class="btn sm ${GD.fs===k?"pri":"ghost"}" data-gdfs="${k}" aria-pressed="${GD.fs===k}" style="font-size:${k}em">${t}</button>`).join("")}</div>
      <p class="sub" style="margin-top:8px">Hoặc bấm <b>A−</b> / <b>A+</b> để chỉnh từng bước: <button class="btn sm ghost" data-gdfs="-">A−</button> <button class="btn sm ghost" data-gdfs="+">A+</button></p></div>`)+
    muc("linh-vat","user","Linh vật",esc((LINH_VAT.find(x=>x[0]===LV())||[])[1]||""),`<p class="sub" style="margin:0 0 10px">Chọn bạn đồng hành ở góc màn hình. Tên trợ lý vẫn là Bé Sổ.</p><div class="lvds">${LINH_VAT.map(([k,t,m])=>`<button class="lvchon" data-lv="${k}" aria-pressed="${LV()===k}"><img src="assets/${k}/vaytay.webp" alt="" loading="lazy"><b>${esc(t)}</b><small>${esc(m)}</small>${LV()===k?`<span class="pill p-ok">Đang dùng</span>`:""}</button>`).join("")}</div><p class="sub" style="font-size:.8rem;margin-top:10px">Lựa chọn được lưu cùng tài khoản. Nhóm sẽ bổ sung thêm linh vật.</p>`)+
@@ -1461,9 +1463,10 @@ window.addEventListener("hashchange",render);
 document.getElementById("root").innerHTML='<div class="boot"><span class="spin"></span>Đang mở Sổ Sách AI…</div>';
 (async()=>{ try{ ME=await AUTH.init(); if(ME) await napPhien(); }catch(e){ console.error(e); ME=null; AV.loi=e.message; } render(); if(AV.loi) bao(esc(AV.loi)); })();
 
-document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-pgoiy],[data-gdtheme],[data-gdfs],[data-lv]"); if(!g) return;
+document.addEventListener("click",e=>{ const g=e.target.closest&&e.target.closest("[data-pgoiy],[data-gdtheme],[data-gdmau],[data-gdfs],[data-lv]"); if(!g) return;
   if(g.dataset.lv){ const lv=LINH_VAT.find(x=>x[0]===g.dataset.lv); if(!lv||!S) return; S.cfg.lv=lv[0]; log("Đổi linh vật",{linh_vat:lv[1]}); luu(); render(); petFx("vaytay",2600,`Tadaa! Mình là ${esc(lv[1].toLowerCase())} nè. Vẫn là Bé Sổ của bạn nha!`); return; }
   if(g.dataset.pgoiy){ hoiBeSo(g.dataset.pgoiy); return; }
   if(g.dataset.gdtheme){ GD.theme=g.dataset.gdtheme; luuGD(); render(); return; }
+  if(g.dataset.gdmau){ GD.mau=g.dataset.gdmau; luuGD(); render(); return; }
   if(g.dataset.gdfs){ const B=[.9,1,1.12,1.25,1.4]; let v=g.dataset.gdfs; if(v==="+"||v==="-"){ let i=B.indexOf(GD.fs); if(i<0) i=1; i=Math.min(B.length-1,Math.max(0,i+(v==="+"?1:-1))); GD.fs=B[i]; } else GD.fs=+v; luuGD(); render(); } });
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{ if(GD.theme==="auto"&&typeof render==="function") try{ render(); }catch(_){} });
