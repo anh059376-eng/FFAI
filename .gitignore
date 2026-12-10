@@ -17,3 +17,6 @@ tests/out/
 *.log
 .DS_Store
 Thumbs.db
+
+# Cấu hình MCP cho Claude Code trên máy (không chứa khóa, nhưng không cần đưa lên repo)
+.mcp.json

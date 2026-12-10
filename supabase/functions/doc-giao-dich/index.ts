@@ -3,6 +3,8 @@
 // Khóa API đọc từ secret "gemini_API" (Supabase → Edge Functions → Secrets), KHÔNG nằm trong trang web.
 // AI chỉ ĐỌC và PHÂN LOẠI; mọi phép cộng dồn, cảnh báo ngưỡng vẫn do code thường trong trình duyệt tính.
 
+import { kiemTraLuot } from "./gioi-han.ts";
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -118,6 +120,9 @@ async function timModel(key: string): Promise<string[]> {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, loi: "Chỉ nhận POST" }, 405);
+  // Chặn gọi tràn lan: người đăng nhập và bản dùng thử đều có giới hạn lượt mỗi ngày (xem gioi-han.ts cùng thư mục).
+  const luot = await kiemTraLuot(req, "doc-giao-dich");
+  if (!luot.cho) return json({ ok: false, loi: luot.loi, het_luot: true }, 429);
 
   const key = Deno.env.get("gemini_API") || Deno.env.get("GEMINI_API_KEY");
   if (!key) return json({ ok: false, loi: "Máy chủ chưa có khóa gemini_API" }, 500);

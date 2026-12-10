@@ -3,6 +3,8 @@
 // Trang web gửi kèm "tài liệu" (câu hỏi thường gặp có nguồn + đoạn văn bản pháp lý quản trị viên đã nạp)
 // để AI trả lời dựa trên đó, không tự bịa điều luật. Khóa đọc từ secret "gemini_API".
 
+import { kiemTraLuot } from "./gioi-han.ts";
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
@@ -19,7 +21,7 @@ const HUONG_DAN_APP = `CÁC TRANG TRONG ỨNG DỤNG SỔ SÁCH AI (dành cho ng
 - Trợ lý ghi sổ: nhắn như nhắn bạn bè ("bán 2 áo 300k tiền mặt", "đơn shopee 650k", "nhập hàng 3 triệu"), mỗi dòng một giao dịch; bấm micro để nói; bấm máy ảnh để gửi ảnh biên lai, hóa đơn, đơn sàn. AI đọc số tiền, loại (bán hàng / nhập hàng-chi phí / cá nhân), kênh bán (Shopee, TikTok Shop, Lazada, website, mạng xã hội, tại quầy). Khoản chưa chắc sẽ được hỏi lại. Nút "＋ Loại riêng" để thêm loại doanh thu/chi phí của riêng shop (ví dụ "Dịch vụ sửa đồ").
 - Tổng quan: doanh thu lũy kế năm, đồng hồ so với ngưỡng, 3 mốc cảnh báo, dự báo cả năm, doanh thu theo kênh bán (tách phần sàn đã khấu trừ thuế thay và phần tự kê khai), giả lập kịch bản.
 - Chờ duyệt: các khoản AI chưa chắc hoặc nghi trùng. Bấm Ghi sổ, hoặc Sửa để chỉnh số tiền, ngày, loại, kênh; Bỏ qua để loại bỏ. "Ghi nhanh" ghi một lần các khoản đã đoán được loại.
-- Sổ doanh thu – chi phí: sổ theo mẫu S1a-HKD (mẫu dành cho hộ doanh thu năm từ 500 triệu trở xuống), xuất CSV. Ứng dụng CHƯA có các mẫu S2a-HKD, S2b–S2e-HKD dành cho hộ trên 500 triệu theo Thông tư 152/2025/TT-BTC; với hộ trên 500 triệu phải nói rõ điều này.
+- Sổ doanh thu – chi phí: sổ theo mẫu S1a-HKD (Thông tư 152/2025/TT-BTC; mẫu cho hộ thuộc diện không phải nộp thuế GTGT, TNCN, tức doanh thu năm từ 1 tỷ đồng trở xuống theo Nghị định 141/2026/NĐ-CP), xuất CSV và Excel. Ứng dụng CHƯA có các mẫu S2a-HKD, S2b–S2e-HKD dành cho hộ phải nộp thuế (doanh thu trên 1 tỷ); với hộ trên 1 tỷ phải nói rõ điều này.
 - Ngân hàng & sàn: nhập sao kê CSV, dán SMS biến động số dư, đối soát tiền sàn về (không cộng doanh thu hai lần).
 - Tất cả giao dịch: tìm, lọc, sửa, xóa giao dịch.
 - Nhắc việc: các mốc kê khai, nộp thuế.
@@ -35,6 +37,7 @@ Bạn trả lời 2 loại câu hỏi:
    - Nêu căn cứ (tên văn bản / nguồn) nếu tài liệu có. KHÔNG tự bịa số điều, số nghị định, tỷ lệ, mốc thời gian không có trong tài liệu.
    - Nếu tài liệu không đủ để trả lời chắc chắn: nói thẳng là mình chưa có đủ căn cứ, gợi ý hỏi cơ quan thuế quản lý hoặc xem văn bản gốc trên vanban.chinhphu.vn.
    - Khi TÀI LIỆU pháp lý và HƯỚNG DẪN ỨNG DỤNG nói khác nhau về nghĩa vụ (mẫu sổ, kê khai, hóa đơn), làm theo TÀI LIỆU và nói rõ ứng dụng đang hỗ trợ tới đâu.
+   - Mốc hiện hành: Nghị định 141/2026/NĐ-CP (sửa Nghị định 68/2026/NĐ-CP, áp dụng từ 01/01/2026) nâng ngưỡng doanh thu không phải nộp thuế GTGT, TNCN của hộ/cá nhân kinh doanh từ 500 triệu lên 1 tỷ đồng/năm; hộ trên 1 tỷ bắt buộc dùng hóa đơn điện tử. Nếu TÀI LIỆU còn ghi mốc 500 triệu thì đó là mốc cũ trước Nghị định 141: trả lời theo mốc 1 tỷ và nói rõ đã thay đổi.
    - Luôn nhớ: ứng dụng hỗ trợ ghi sổ và cảnh báo, KHÔNG phải tư vấn thuế, không nộp tờ khai thay.
 Câu hỏi ngoài 2 chủ đề trên (chuyện phiếm, việc khác): trả lời một câu vui vẻ rồi kéo về việc ghi sổ.
 Định dạng: tối đa khoảng 120 chữ; có thể dùng gạch đầu dòng "- "; in đậm bằng **...**; không dùng tiêu đề, không dùng bảng.
@@ -45,6 +48,9 @@ ${HUONG_DAN_APP}`;
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   if (req.method !== "POST") return json({ ok: false, loi: "Chỉ nhận POST" }, 405);
+  // Chặn gọi tràn lan: người đăng nhập và bản dùng thử đều có giới hạn lượt mỗi ngày (xem gioi-han.ts cùng thư mục).
+  const luot = await kiemTraLuot(req, "hoi-dap");
+  if (!luot.cho) return json({ ok: false, loi: luot.loi, het_luot: true }, 429);
   const key = Deno.env.get("gemini_API") || Deno.env.get("GEMINI_API_KEY");
   if (!key) return json({ ok: false, loi: "Máy chủ chưa có khóa gemini_API" }, 500);
   let body: any;
