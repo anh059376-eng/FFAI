@@ -927,7 +927,7 @@ const ruot=html=>html.replace(/^<div class="card"><h3>[\s\S]*?<\/h3>/,"").replac
 function pCaiDat(){
   const c=ME.cfg, bat=(MFA.ds||[]).some(f=>f.status==="verified");
   return `<div><div class="ph"><span class="chip">${ic("gear",30)}</span><h1>Cài đặt</h1></div><p class="sub">Bấm vào từng mục để mở hoặc thu gọn.</p></div><div class="accds">`+
-   muc("ho-so","store","Hồ sơ doanh nghiệp",esc(S.cfg.ten||"Chưa đặt tên")+" · ảnh, tên hiển thị",`<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center;margin-bottom:10px"><span class="avlon">${avatarHtml()}</span><div><label class="btn sm" style="margin:0;cursor:pointer;display:inline-flex">${ic("cam",18)}Đổi ảnh<input type="file" id="anhdn" accept="image/*" hidden></label>${S.cfg.anh?` <button class="btn sm ghost" data-act="xoaanh">Xóa ảnh</button>`:""}<div class="sub" style="font-size:.76rem;margin-top:4px">Ảnh hiện ở thanh bên thay cho logo. Ảnh được thu nhỏ và lưu cùng sổ.</div></div></div>
+   muc("ho-so","store","Hồ sơ doanh nghiệp",esc(S.cfg.ten||"Chưa đặt tên")+" · ảnh, tên hiển thị",`<div class="row" style="gap:14px;flex-wrap:nowrap;align-items:center;margin-bottom:10px"><span class="avlon">${avatarHtml()}</span><div><label class="btn sm" style="margin:0;cursor:pointer;display:inline-flex">${ic("cam",18)}Đổi ảnh<input type="file" id="anhdn" accept="image/*" hidden></label>${S.cfg.anh?` <button class="btn sm ghost" data-act="xoaanh">Xóa ảnh</button>`:""}<div class="sub" style="font-size:.76rem;margin-top:4px">Chọn ảnh xong bạn kéo, phóng to hoặc xoay để căn cho vừa khung. Ảnh hiện ở thanh bên thay cho logo và lưu cùng sổ.</div></div></div>
    <label for="ten">Tên doanh nghiệp / hộ kinh doanh</label><input id="ten" type="text" value="${esc(S.cfg.ten)}"><label for="c_dc">Địa chỉ kinh doanh</label><input id="c_dc" type="text" autocomplete="street-address" placeholder="Số nhà, đường, phường/xã, tỉnh/thành" value="${esc(S.cfg.dia_chi||"")}"><div class="grid g2" style="gap:10px"><div><label for="c_mst">Mã số thuế</label><input id="c_mst" type="text" inputmode="numeric" placeholder="10 hoặc 12 số" value="${esc(S.cfg.mst||"")}"></div><div><label for="c_dd">Người đại diện (ký sổ)</label><input id="c_dd" type="text" autocomplete="name" placeholder="Họ và tên" value="${esc(S.cfg.dai_dien||"")}"></div></div><p class="sub" style="font-size:.8rem;margin:4px 0 0">Ba mục này in ở đầu sổ S1a-HKD và chỗ ký khi xuất Excel.</p>
    <p class="sub" style="font-size:.84rem">Email đăng nhập: <b>${esc(ME.email)}</b></p><button class="btn pri" data-act="luucd">Lưu hồ sơ</button>`)+
    muc("nguong","trend","Ngưỡng doanh thu & mốc cảnh báo",`${gon(S.cfg.nguong)}/năm · mốc ${mocCB().map(m=>Math.round(m*100)).join("/")}%`,ruot(nguongCard()))+
@@ -941,7 +941,7 @@ function pCaiDat(){
    muc("mat-khau","shield","Đổi mật khẩu","Mật khẩu ít nhất 8 ký tự, có chữ và số",`<div class="grid g4" style="align-items:end"><div class="fld"><label for="mk_cu">Mật khẩu hiện tại</label><input id="mk_cu" type="password" autocomplete="current-password"></div><div class="fld"><label for="mk_moi">Mật khẩu mới</label><input id="mk_moi" type="password" autocomplete="new-password"></div><div class="fld"><label for="mk_moi2">Nhập lại</label><input id="mk_moi2" type="password" autocomplete="new-password"></div><button class="btn" data-act="doimk">${ic("lock",20)}Đổi mật khẩu</button></div>`)+
    muc("quan-tri","gear","Cấu hình do quản trị viên đặt",`${NGANH[c.nganh]||c.nganh} · thuế sàn ${(THUE_SAN*100).toFixed(1).replace(".",",")}%`,`<div class="grid g2" style="gap:10px">${[["Ngành nghề",NGANH[c.nganh]||c.nganh],["Thuế sàn khấu trừ (ước tính)",(THUE_SAN*100).toFixed(1).replace(".",",")+"%"],["Ngưỡng doanh thu năm",gon(c.nguong)],["Cảnh báo sớm từ",Math.round(c.canh_bao*100)+"% ngưỡng"],["Tự ghi sổ khi chắc từ",Math.round(c.tu_ghi*100)+"%"],["Nguồn được kết nối",c.nguon?c.nguon.length+" nguồn":"Tất cả"]].map(([l,v])=>`<div class="mini"><div class="l">${l}</div><b>${esc(v)}</b></div>`).join("")}</div>
    <p class="sub" style="font-size:.8rem;margin-bottom:0">Thấy chưa đúng với hộ của bạn (ví dụ bạn bán dịch vụ, không bán hàng hóa)? Báo quản trị viên để chỉnh.</p>`)+
-   muc("du-lieu","cloud","Dữ liệu: mẫu, sao lưu, xóa","Nạp dữ liệu mẫu, tải file sao lưu, bắt đầu lại",`<div class="subgrid"><div class="subbox"><b>Dữ liệu mẫu</b><p class="sub" style="font-size:.88rem">Shop thời trang giả lập, khoảng 40 triệu/tháng.</p><button class="btn" data-act="mau">Nạp dữ liệu mẫu</button></div>
+   muc("du-lieu","cloud","Dữ liệu: mẫu, sao lưu, xóa","Nạp dữ liệu mẫu, tải file sao lưu, bắt đầu lại",`<div class="subgrid"><div class="subbox"><b>Dữ liệu mẫu và dữ liệu của bạn</b><p class="sub" style="font-size:.88rem">Nạp shop thời trang giả lập, hoặc nhập sổ của chính bạn từ file Excel (.xlsx), CSV hay file sao lưu (.json). Dữ liệu được <b>thêm vào</b> sổ, không xóa dữ liệu cũ; dòng đã có sẽ bỏ qua.</p><div class="row"><button class="btn" data-act="mau">Nạp dữ liệu mẫu</button><label class="btn pri" style="margin:0;cursor:pointer">${ic("plus",20)}Nhập dữ liệu của tôi<input type="file" id="nhapso" accept=".xlsx,.csv,.json,.txt,text/csv,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden></label></div><p class="sub" style="font-size:.8rem;margin-top:6px">Cột cần có: <b>Ngày</b>, <b>Số tiền</b> (hoặc Thu/Chi), <b>Nội dung</b>; nên có <b>Loại</b> (Bán hàng/Chi phí/Cá nhân) và <b>Nguồn</b> (Tiền mặt, Ngân hàng, Shopee, TikTok Shop…). <a href="#" data-act="maunhap">Tải file mẫu</a></p></div>
   <div class="subbox"><b>Sao lưu và khôi phục</b><p class="sub" style="font-size:.88rem">${LA_DEMO?"Bản demo lưu sổ theo tài khoản nhưng vẫn nằm trong trình duyệt này. Tải file sao lưu để mang sang máy khác.":"Sổ đã lưu trên máy chủ theo tài khoản. File sao lưu để bạn tự giữ một bản."}</p><div class="row"><button class="btn pri chicotai" data-act="saoluu">${ic("cloud",20)}Tải file sao lưu</button><label class="btn" style="margin:0;cursor:pointer">${ic("plus",20)}Khôi phục từ file<input type="file" id="khoiphuc" accept=".json,application/json" hidden></label></div></div>
   <div class="subbox"><b>Xóa dữ liệu sổ</b><p class="sub" style="font-size:.88rem">Xóa toàn bộ giao dịch của tài khoản này và bắt đầu lại. Tài khoản vẫn giữ.</p><button class="btn" data-act="reset" id="btnreset">Xóa và bắt đầu lại</button></div></div>`)+`</div>`+foot;
 }
@@ -1322,6 +1322,7 @@ document.addEventListener("click",e=>{
     Object.assign(S.kn[k],{on:true,cach:"sms",last:nowStr(),lastTs:Date.now(),n:(S.kn[k].n||0)+tx.length}); S.dongbo.unshift({t:nowStr(),k,n:tx.length,...kq,file:1}); log("Đọc tin nhắn ngân hàng",{nguon:knSrc(k)[1],so_gd:tx.length}); luu(); render(); toast(`Đọc được ${tx.length} giao dịch: ${kq.da_ghi} tự ghi, ${kq.cho_duyet} chờ duyệt`); }
   else if(a.quenxoa){ delete S.quen[a.quenxoa]; log("Quên người chuyển",{ten:a.quenxoa}); luu(); render(); }
   else if(a.act==="xuat"){ xuatSo(); }
+  else if(a.act==="maunhap"){ e.preventDefault(); taiMauNhap(); }
   else if(a.act==="saoluu"){ taiFile(`so-sach-ai-sao-luu-${iso(HOM_NAY)}.json`,JSON.stringify({ban:"sosach-v1",luc:new Date().toISOString(),S},null,1),"application/json"); }
   else if(a.act==="menu"){ document.body.classList.toggle("sheet"); }
   else if(a.xoavb){ const f=HT.legal.splice(+a.xoavb,1)[0]; log("Xóa văn bản",{file:f.ten}); luu(); render(); }
@@ -1455,10 +1456,136 @@ document.addEventListener("change",e=>{
   if(e.target.dataset.nhac){ const n=S.nhac.find(x=>x.id==e.target.dataset.nhac); n.xong=e.target.checked; luu(); render(); }
   if(e.target.dataset.knmd){ S.kn[e.target.dataset.knmd].mucdich=e.target.value; luu(); toast(e.target.value==="lan"?"Mọi khoản tiền vào tài khoản này sẽ hỏi lại bạn":"Đã đặt là tài khoản kinh doanh"); }
   if(e.target.id==="knfile"){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>knKetQua(docFile(e.target.dataset.k,String(r.result))); r.readAsText(f,"utf-8"); }
-  if(e.target.id==="anhdn"){ const f=e.target.files[0]; if(!f) return; const im=new Image(), u=URL.createObjectURL(f); im.onload=()=>{ const n=128, c=document.createElement("canvas"); c.width=c.height=n; const k=Math.max(n/im.width,n/im.height), w=im.width*k, h=im.height*k; c.getContext("2d").drawImage(im,(n-w)/2,(n-h)/2,w,h); URL.revokeObjectURL(u); S.cfg.anh=c.toDataURL("image/jpeg",.85); log("Đổi ảnh doanh nghiệp"); luu(); render(); toast("Đã đổi ảnh"); }; im.onerror=()=>toast("Không mở được ảnh này"); im.src=u; }
+  if(e.target.id==="anhdn"){ const f=e.target.files[0]; e.target.value=""; if(!f) return; const im=new Image(), u=URL.createObjectURL(f); im.onload=()=>{ URL.revokeObjectURL(u); moCatAnh(im); }; im.onerror=()=>{ URL.revokeObjectURL(u); toast("Không mở được ảnh này"); }; im.src=u; }
+  if(e.target.id==="nhapso"){ const f=e.target.files[0]; e.target.value=""; if(f) nhapFileCuaToi(f); }
   if(e.target.id==="khoiphuc"){ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(String(r.result)); if(d.ban!=="sosach-v1"||!d.S||!Array.isArray(d.S.tx)) throw 0; S=d.S; delete S.role; delete S.tk; delete S.legal; S.cfg=S.cfg||{}; apDungCfg(); S.log=S.log||[]; S.kn=S.kn||{}; S.dongbo=S.dongbo||[]; log("Khôi phục dữ liệu",{so_gd:S.tx.length}); luu(); render(); toast(`Đã khôi phục ${S.tx.length} giao dịch`); }catch(err){ toast("File không đúng định dạng sao lưu của Sổ Sách AI"); } }; r.readAsText(f); }
   if(e.target.id==="fl"){ [...e.target.files].forEach(f=>{ const r=new FileReader(); r.onload=()=>{ HT.legal.push({ten:f.name,text:String(r.result)}); log("Nạp văn bản",{file:f.name}); luu(); render(); }; r.readAsText(f); }); }
 });
+/* Khung chỉnh ảnh đại diện: kéo để chọn vị trí, thanh trượt / con lăn để phóng to, nút xoay */
+function moCatAnh(im){
+  const V=280, RA=192, d=document.createElement("dialog"); d.className="catanh"; d.setAttribute("aria-label","Chỉnh ảnh đại diện");
+  d.innerHTML=`<h3>Chỉnh ảnh đại diện</h3><p class="sub">Kéo ảnh để chọn phần muốn hiện. Dùng thanh trượt hoặc con lăn chuột để phóng to.</p>
+   <div class="cat-khung"><canvas width="${V*2}" height="${V*2}"></canvas></div>
+   <div class="cat-dk"><span aria-hidden="true">−</span><input type="range" min="1" max="4" step="0.01" value="1" aria-label="Phóng to"><span aria-hidden="true">+</span><button type="button" class="btn sm ghost" data-c="xoay" title="Xoay 90°">↻ Xoay</button></div>
+   <div class="row cat-nut"><button type="button" class="btn ghost" data-c="huy">Hủy</button><button type="button" class="btn pri" data-c="ok">Lưu ảnh</button></div>`;
+  document.body.appendChild(d);
+  const cv=d.querySelector("canvas"), sl=d.querySelector("input"); let z=1, ox=0, oy=0, rot=0;
+  const kt=()=>rot%180?[im.height,im.width]:[im.width,im.height];
+  const tl=n=>{ const [w,h]=kt(); return Math.max(n/w,n/h)*z; };
+  const kep=()=>{ const [w,h]=kt(), s=tl(V), mx=Math.max(0,(w*s-V)/2), my=Math.max(0,(h*s-V)/2); ox=Math.min(mx,Math.max(-mx,ox)); oy=Math.min(my,Math.max(-my,oy)); };
+  const ve=(c,n)=>{ const g=c.getContext("2d"), r=n/V, s=tl(n); g.setTransform(1,0,0,1,0,0); g.fillStyle="#fff"; g.fillRect(0,0,n,n); g.imageSmoothingQuality="high";
+    g.translate(n/2+ox*r,n/2+oy*r); g.rotate(rot*Math.PI/180); g.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s); };
+  const lai=()=>{ kep(); ve(cv,V*2); };
+  const dong=()=>{ d.close(); d.remove(); };
+  let keo=null;
+  cv.addEventListener("pointerdown",e=>{ keo={x:e.clientX,y:e.clientY,ox,oy}; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove",e=>{ if(!keo) return; const r=V/cv.getBoundingClientRect().width; ox=keo.ox+(e.clientX-keo.x)*r; oy=keo.oy+(e.clientY-keo.y)*r; lai(); });
+  cv.addEventListener("pointerup",()=>keo=null); cv.addEventListener("pointercancel",()=>keo=null);
+  cv.addEventListener("wheel",e=>{ e.preventDefault(); z=Math.min(4,Math.max(1,z*(e.deltaY<0?1.08:1/1.08))); sl.value=z; lai(); },{passive:false});
+  sl.addEventListener("input",()=>{ z=+sl.value; lai(); });
+  d.addEventListener("click",e=>{ const b=e.target.closest("[data-c]"); if(!b) return;
+    if(b.dataset.c==="xoay"){ rot=(rot+90)%360; lai(); }
+    else if(b.dataset.c==="huy") dong();
+    else { const c=document.createElement("canvas"); c.width=c.height=RA; ve(c,RA); S.cfg.anh=c.toDataURL("image/jpeg",.85); log("Đổi ảnh doanh nghiệp"); luu(); dong(); render(); toast("Đã đổi ảnh"); } });
+  d.addEventListener("cancel",e=>{ e.preventDefault(); dong(); });
+  lai(); d.showModal();
+}
+/* ===== Nhập dữ liệu của người dùng (CSV, Excel .xlsx hoặc file sao lưu .json): NẠP THÊM vào sổ, không xóa dữ liệu cũ ===== */
+// Đọc .xlsx không cần thư viện: tự tách zip, giải nén bằng DecompressionStream của trình duyệt.
+async function docXlsx(buf){
+  const u=new Uint8Array(buf), dv=new DataView(buf), td=new TextDecoder("utf-8");
+  let e=u.length-22; while(e>=0&&dv.getUint32(e,true)!==0x06054b50) e--; if(e<0) throw new Error("File Excel bị hỏng hoặc không phải .xlsx");
+  let p=dv.getUint32(e+16,true); const n=dv.getUint16(e+10,true), tep={};
+  for(let i=0;i<n;i++){ const pp=dv.getUint16(p+10,true), csz=dv.getUint32(p+20,true), nl=dv.getUint16(p+28,true), xl=dv.getUint16(p+30,true), cl=dv.getUint16(p+32,true), off=dv.getUint32(p+42,true);
+    tep[td.decode(u.subarray(p+46,p+46+nl))]={pp,csz,off}; p+=46+nl+xl+cl; }
+  const doc=async ten=>{ const f=tep[ten]; if(!f) return null; const o=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true), d=u.subarray(o,o+f.csz);
+    if(f.pp===0) return td.decode(d); if(f.pp!==8) throw new Error("Kiểu nén Excel chưa hỗ trợ");
+    return await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text(); };
+  const xml=s=>new DOMParser().parseFromString(s,"application/xml");
+  const ss=[]; const sx=await doc("xl/sharedStrings.xml"); if(sx) xml(sx).querySelectorAll("si").forEach(si=>ss.push([...si.getElementsByTagName("t")].map(t=>t.textContent).join("")));
+  let ten="xl/worksheets/sheet1.xml"; if(!tep[ten]) ten=Object.keys(tep).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()[0];
+  const ws=await doc(ten); if(!ws) throw new Error("Không thấy trang tính trong file Excel");
+  const cot=r=>{ let c=0; for(const ch of r.replace(/\d+/g,"")) c=c*26+ch.charCodeAt(0)-64; return c-1; };
+  const rows=[]; xml(ws).querySelectorAll("sheetData row").forEach(r=>{ const a=[]; r.querySelectorAll("c").forEach(c=>{ const t=c.getAttribute("t"), v=c.getElementsByTagName("v")[0];
+      let x=t==="s"?ss[+(v&&v.textContent)]:t==="inlineStr"?[...c.getElementsByTagName("t")].map(z=>z.textContent).join(""):(v?v.textContent:"");
+      a[cot(c.getAttribute("r")||"A")]=x??""; });
+    for(let i=0;i<a.length;i++) if(a[i]==null) a[i]=""; if(a.some(x=>String(x).trim())) rows.push(a); });
+  return rows; }
+const NHAP_COT={loai:["loai giao dich","loai","phan loai","nhom","category","type"],nguon:["nguon","kenh ban","kenh","hinh thuc","phuong thuc","channel"],thu:["tien thu","thu","so tien thu"],chi:["tien chi","chi","so tien chi"]};
+function nhapCot(hd){ const m=timCot(hd), h=hd.map(x=>bodau(x).trim()), dung=()=>Object.values(m);
+  for(const [k,ds] of Object.entries(NHAP_COT)){ if(m[k]!=null) continue; let i=-1;
+    for(const d of ds){ i=h.findIndex((x,j)=>x===d&&!dung().includes(j)); if(i>=0) break; }
+    if(i<0) for(const d of ds){ if(d.length<4) continue; i=h.findIndex((x,j)=>x.includes(d)&&!dung().includes(j)); if(i>=0) break; }
+    if(i>=0) m[k]=i; }
+  if(m.thu!=null&&m.co==null){ m.co=m.thu; } if(m.chi!=null&&m.no==null){ m.no=m.chi; }
+  // "loai" lỡ bị nhận là cột số tiền/nội dung thì bỏ
+  return m; }
+const ngayNhap=v=>{ const s=String(v??"").trim(); if(/^\d{5}(\.\d+)?$/.test(s)){ const d=new Date(Date.UTC(1899,11,30)+Math.floor(+s)*864e5); return `${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,"0")}-${String(d.getUTCDate()).padStart(2,"0")}`; }
+  return /^(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[\/\-.]\d{1,2}[\/\-.]\d{4})/.test(s)?ngayVN(s):null; };
+function loaiNhap(v){ const b=bodau(v||"").trim(); if(!b) return null;
+  if(/ca nhan|rieng|gia dinh|khong tinh/.test(b)) return "ca_nhan";
+  if(/nhap|chi phi|^chi\b|mua|phi |phi$|luong|thue mat bang|dien|nuoc|quang cao/.test(b)) return "nhap_hang";
+  if(/ban|doanh thu|^thu\b|hoan|tra hang|khach/.test(b)) return "ban_hang"; return null; }
+function nguonNhap(v,mo){ const b=bodau(v||""); const san=SAN.find(z=>b.includes(z[0])||b.includes(bodau(z[1]).split(" ")[0]));
+  if(san) return {nguon:"san",san:san[0]}; if(/tien mat|tai quay|\btm\b/.test(b)) return {nguon:"tien_mat",kenh:"tai_quay"};
+  if(/ngan hang|chuyen khoan|\bck\b|sao ke|bank|momo|zalopay|vnpay/.test(b)||NH.some(z=>b.includes(z[0])||b.includes(bodau(z[1])))) return {nguon:"sao_ke"};
+  if(/facebook|\bfb\b|zalo|insta|live|web|tiktok/.test(b)) return {nguon:"tin_nhan",kenh:doanKenh(b)};
+  const sanMo=SAN.find(z=>bodau(mo).includes(z[0])); if(!b&&sanMo) return {nguon:"san",san:sanMo[0]};
+  return {nguon:"tin_nhan"}; }
+function themVaoSo(ds){ // ds: giao dịch đã chuẩn hóa; bỏ dòng trùng (cùng mã, hoặc cùng ngày + số tiền + nội dung)
+  const khoa=t=>t.ngay+"|"+t.so_tien+"|"+bodau(t.mo_ta||"").trim(), co=new Set(S.tx.map(khoa)), ma=new Set(S.tx.filter(t=>t.ma).map(t=>t.ma));
+  const kq={da_ghi:0,cho_duyet:0,bo_qua:0,trung:0,trung_lap:0};
+  for(const g of ds){ if((g.ma&&ma.has(g.ma))||co.has(khoa(g))){ kq.trung_lap++; continue; }
+    g.id=S.nextId++; S.tx.push(g); co.add(khoa(g)); if(g.ma) ma.add(g.ma); kq[g.tt]=(kq[g.tt]||0)+1; }
+  return kq; }
+function nhapBang(rows,tenF){
+  let hi=rows.findIndex(r=>{ const m=nhapCot(r.map(String)); return m.ngay!=null&&(m.tien!=null||m.co!=null||m.no!=null); });
+  if(hi<0) return {loi:"Không tìm thấy cột Ngày và Số tiền (hoặc Thu/Chi). Hãy tải file mẫu để xem cách đặt tên cột."};
+  const m=nhapCot(rows[hi].map(String)), ds=[]; let loiNgay=0;
+  for(const r of rows.slice(hi+1)){ const ng=ngayNhap(r[m.ngay]); let x=0, chi=false;
+    if(m.co!=null||m.no!=null){ const c=soVN(r[m.co]), n=soVN(r[m.no]); if(c) x=c; else if(n){ x=Math.abs(n); chi=true; } }
+    else x=soVN(r[m.tien]);
+    if(!x) continue; if(m.co==null&&m.no==null&&x<0&&!loaiNhap(r[m.loai])){ x=-x; chi=true; } if(!ng){ loiNgay++; continue; }
+    const mo=String(r[m.mota]??"").trim()||"(không có nội dung)", lk=loaiNhap(r[m.loai]), src=nguonNhap(r[m.nguon],mo);
+    let loai, tc, st=x;
+    if(lk){ loai=lk; tc=1; } else if(LA_HOAN(mo)){ loai="ban_hang"; tc=.9; } else if(chi){ loai="nhap_hang"; tc=.9; } else { [loai,tc]=phanLoai(mo); if(src.nguon==="san"&&loai==="khac"){ loai="ban_hang"; tc=.95; } }
+    if(loai==="nhap_hang"||loai==="ca_nhan") st=Math.abs(x); else if(chi||LA_HOAN(mo)) st=-Math.abs(x);
+    if(loai==="ban_hang"&&LA_HOAN(mo)) st=-Math.abs(x);
+    const g={ngay:ng,so_tien:Math.round(st),loai,nguon:src.nguon,mo_ta:mo.slice(0,200),phi:Math.abs(soVN(r[m.phi]))*(st<0?-1:1),thue:Math.abs(soVN(r[m.thue]))*(st<0?-1:1),tc,
+      tt:loai!=="khac"&&tc>=NGUONG_TU_GHI?"da_ghi":"cho_duyet"};
+    if(src.san){ g.san=src.san; if(loai==="ban_hang"&&!g.thue) g.thue=Math.round(st*THUE_SAN); }
+    if(src.kenh) g.kenh=src.kenh;
+    if(m.ma!=null&&String(r[m.ma]??"").trim()) g.ma="nhap:"+String(r[m.ma]).trim();
+    ds.push(g); }
+  if(!ds.length) return {loi:loiNgay?"Các dòng có số tiền nhưng ngày không đọc được. Ghi ngày dạng 25/11/2026.":"Không đọc được dòng nào có số tiền."};
+  const kq=themVaoSo(ds); return {kq,loiNgay,n:ds.length}; }
+function nhapJson(d){ if(d.ban!=="sosach-v1"||!d.S||!Array.isArray(d.S.tx)) return {loi:"File .json không phải file sao lưu của Sổ Sách AI."};
+  const ds=d.S.tx.filter(t=>t&&t.ngay&&typeof t.so_tien==="number").map(t=>{ const g={...t}; delete g.id; delete g.trung; return g; });
+  // giữ đối soát: id cũ của giao dịch gốc bị trùng không còn đúng, nên khoản "trùng" chuyển về chờ duyệt
+  ds.forEach(g=>{ if(g.tt==="trung") g.tt="cho_duyet"; });
+  if(!S.cfg.ten&&d.S.cfg&&d.S.cfg.ten) S.cfg.ten=d.S.cfg.ten;
+  for(const k of ["dia_chi","mst","dai_dien"]) if(!S.cfg[k]&&d.S.cfg&&d.S.cfg[k]) S.cfg[k]=d.S.cfg[k];
+  const kq=themVaoSo(ds); return {kq,n:ds.length}; }
+async function nhapFileCuaToi(f){
+  const ten=f.name||"file", duoi=(ten.split(".").pop()||"").toLowerCase(); let kq;
+  try{
+    if(duoi==="json") kq=nhapJson(JSON.parse(await f.text()));
+    else if(duoi==="xlsx") kq=nhapBang(await docXlsx(await f.arrayBuffer()),ten);
+    else if(duoi==="xls") kq={loi:"File .xls đời cũ chưa đọc được. Trong Excel chọn Lưu thành .xlsx hoặc .csv rồi nhập lại."};
+    else kq=nhapBang(tachCSV((await f.text()).replace(/^﻿/,"")),ten);
+  }catch(e){ console.warn(e); kq={loi:"Không đọc được file: "+(e.message||e)}; }
+  if(kq.loi){ toast(kq.loi,5000); return; }
+  const k=kq.kq, them=k.da_ghi+k.cho_duyet+(k.bo_qua||0);
+  log("Nhập dữ liệu từ file",{file:ten,so_gd:them,tu_ghi:k.da_ghi,cho_duyet:k.cho_duyet,bo_trung:k.trung_lap}); luu(); render();
+  toast(`Đã nhập ${them} giao dịch từ ${ten}: ${k.da_ghi} tự ghi sổ, ${k.cho_duyet} chờ bạn duyệt`+(k.trung_lap?`, bỏ ${k.trung_lap} dòng đã có`:"")+(kq.loiNgay?`, ${kq.loiNgay} dòng sai ngày`:"")+".",6000); }
+function taiMauNhap(){ const r=[["Ngày","Nội dung","Số tiền","Loại","Nguồn","Phí sàn","Thuế khấu trừ","Mã giao dịch"],
+  ["05/11/2026","Bán 2 áo thun cho khách quen","330000","Bán hàng","Tiền mặt","","",""],
+  ["05/11/2026","Khách CK đơn váy công sở","389000","Bán hàng","Ngân hàng","","","FT001"],
+  ["06/11/2026","Đơn Shopee 260611ABC","558000","Bán hàng","Shopee","61380","8370","260611ABC"],
+  ["07/11/2026","Nhập hàng chợ Tân Bình","12500000","Chi phí","Ngân hàng","","",""],
+  ["08/11/2026","Mẹ gửi tiền","2000000","Cá nhân","Ngân hàng","","",""],
+  ["09/11/2026","Hoàn tiền đơn trả hàng","-165000","Bán hàng","TikTok Shop","","",""]];
+  taiFile("mau-nhap-du-lieu-so-sach-ai.csv","﻿"+r.map(x=>x.map(csvO).join(",")).join("\r\n"),"text/csv"); }
 window.addEventListener("hashchange",render);
 document.getElementById("root").innerHTML='<div class="boot"><span class="spin"></span>Đang mở Sổ Sách AI…</div>';
 (async()=>{ try{ ME=await AUTH.init(); if(ME) await napPhien(); }catch(e){ console.error(e); ME=null; AV.loi=e.message; } render(); if(AV.loi) bao(esc(AV.loi)); })();
