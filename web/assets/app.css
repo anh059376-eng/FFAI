@@ -554,3 +554,27 @@ dialog.catanh .sub{font-size:.82rem;margin:0 0 12px}
 .cat-dk input{flex:1}
 .cat-dk span{font-weight:700;color:var(--muted)}
 .cat-nut{justify-content:flex-end;gap:8px;margin-top:12px}
+
+/* ===== 12/12/2026: nhãn AI, tiền cá nhân, điều khoản, 2 lớp phân loại, tiền vào tài khoản ===== */
+.p-ai{background:linear-gradient(135deg,#6A4FE0,#2667FF);color:#fff;letter-spacing:.02em}
+.p-cn{background:rgba(154,163,184,.22);color:var(--fg);border:1px dashed var(--muted)}
+.dkmodal{position:fixed;inset:0;z-index:200;background:rgba(15,18,40,.45);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}
+.dkmodal .dkbox{max-width:720px;max-height:86vh;overflow:auto;background:var(--bg);box-shadow:var(--shadow)}
+.dkds{padding-left:1.2em;font-size:.88rem;line-height:1.55;margin:.4em 0 1em}.dkds li{margin:.35em 0}
+.dktrang .dkcuon{max-height:42vh;overflow:auto;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--glass-2)}
+.dkxn{display:grid;gap:10px}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.radio input{margin-top:4px;accent-color:var(--brand)}.radio span{display:grid;gap:2px}.radio small{color:var(--muted);font-size:.8rem}
+.radio:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.cdlop{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:.8rem}
+.cdlop>span{display:inline-flex;gap:5px;align-items:baseline;padding:4px 10px;border-radius:10px;background:var(--glass-2);border:1px solid var(--line)}
+.cdlop small{color:var(--muted)}.cdlop .cddh{background:none;border:none;padding:4px 0}
+.cddh i{font-style:normal;display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:var(--brand-soft);font-size:.76rem}
+.tienvao .tvbar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:12px 0 10px;background:var(--hair)}
+.tienvao .tvbar i{display:block;height:100%}
+.tienvao .tvds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tienvao .tvds>div{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;align-items:center;font-size:.84rem}
+.tienvao .tvds b{grid-column:2;font-size:1.02rem}.tienvao .tvds small{grid-column:2;color:var(--muted)}
+.tienvao .dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+@media (max-width:640px){.tienvao .tvds{grid-template-columns:1fr}}
+.chk>span{flex:1;min-width:0}

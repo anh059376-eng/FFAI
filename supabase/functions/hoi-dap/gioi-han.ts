@@ -41,20 +41,21 @@ async function tang(khoa: string, gioiHan: number): Promise<boolean | null> {
   } catch (e) { console.error("tang_luot_ai", (e as Error).message); return null; }
 }
 
-export type KetQuaLuot = { cho: true; nguoi: string | null } | { cho: false; loi: string };
+export type KetQuaLuot = { cho: true; nguoi: string | null; ip_bam: string | null } | { cho: false; loi: string; nguoi: string | null; ip_bam: string | null };
 
 export async function kiemTraLuot(req: Request, ham: string): Promise<KetQuaLuot> {
   const token = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
   const nguoi = await nguoiDung(token);
   if (nguoi) {
     const ok = await tang(`${ham}:nguoi:${nguoi}`, GH_NGUOI);
-    if (ok === false) return { cho: false, loi: `Hôm nay bạn đã dùng hết ${GH_NGUOI} lượt AI. Bạn vẫn ghi sổ được bằng bộ quy tắc, mai AI mở lại.` };
-    return { cho: true, nguoi };
+    if (ok === false) return { cho: false, nguoi, ip_bam: null, loi: `Hôm nay bạn đã dùng hết ${GH_NGUOI} lượt AI. Bạn vẫn ghi sổ được bằng bộ quy tắc, mai AI mở lại.` };
+    return { cho: true, nguoi, ip_bam: null };
   }
   const ip = (req.headers.get("x-forwarded-for") ?? req.headers.get("cf-connecting-ip") ?? "khong-ro").split(",")[0].trim();
-  const okIp = await tang(`${ham}:ip:${await bam(ip)}`, GH_IP);
-  if (okIp === false) return { cho: false, loi: `Bản dùng thử giới hạn ${GH_IP} lượt AI mỗi ngày. Đăng nhập tài khoản để dùng tiếp.` };
+  const ip_bam = await bam(ip);
+  const okIp = await tang(`${ham}:ip:${ip_bam}`, GH_IP);
+  if (okIp === false) return { cho: false, nguoi: null, ip_bam, loi: `Bản dùng thử giới hạn ${GH_IP} lượt AI mỗi ngày. Đăng nhập tài khoản để dùng tiếp.` };
   const okDemo = await tang(`${ham}:demo`, GH_DEMO);
-  if (okDemo === false) return { cho: false, loi: "Bản dùng thử đã hết lượt AI hôm nay. Đăng nhập tài khoản để dùng tiếp." };
-  return { cho: true, nguoi: null };
+  if (okDemo === false) return { cho: false, nguoi: null, ip_bam, loi: "Bản dùng thử đã hết lượt AI hôm nay. Đăng nhập tài khoản để dùng tiếp." };
+  return { cho: true, nguoi: null, ip_bam };
 }

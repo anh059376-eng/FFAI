@@ -59,7 +59,29 @@ const LOAI = {ban_hang:"Bán hàng",nhap_hang:"Nhập hàng / chi phí",ca_nhan:
 const LOAI_P = {ban_hang:"p-ok",nhap_hang:"p-warn",ca_nhan:"p-mute",khac:"p-vio"};
 const NGUON = {tin_nhan:"Tin nhắn",anh:"Ảnh",tien_mat:"Tiền mặt",sao_ke:"Sao kê ngân hàng",san:"Sàn TMĐT"};
 const LA_HOAN = v => /(^|[^a-z])(hoan tien|hoan lai|tra hang|huy don|khach tra|refund|return)([^a-z]|$)/.test(bodau(v));
-function loaiPill(t){ return t.loai==="ban_hang"&&t.so_tien<0?pill("Hoàn tiền / trả hàng","p-bad"):pill(tenNhan(t)||LOAI[t.loai],LOAI_P[t.loai]); }
+function loaiPill(t){ return t.loai==="ban_hang"&&t.so_tien<0?pill("Hoàn tiền / trả hàng","p-bad"):t.loai==="ca_nhan"&&!t.nhan?pill("Tiền cá nhân · không tính doanh thu","p-cn"):pill(tenNhan(t)||LOAI[t.loai],LOAI_P[t.loai]); }
+// Nhãn AI: khoản do Gemini đọc / phân loại hiện "AI xx%" để người bán biết đâu là máy đoán.
+function aiPill(t){ const a=t.ai||(t.doc==="ai"?{tc:t.tc}:null); if(!a) return ""; return `<span class="pill p-ai" title="${esc(t.ai&&t.ai.ly_do||t.ly_do||"Đọc bằng AI Gemini")}">AI ${Math.round((a.tc||0)*100)}%</span>`; }
+// ===== Điều khoản sử dụng & xác nhận (12/12/2026) =====
+const DK_VER="2026-12-12";
+const AI_CHE={tu_ghi:["Tự ghi khoản AI chắc chắn","Khoản AI chắc chắn từ ngưỡng tự ghi trở lên vào sổ ngay; khoản chưa chắc, nghi trùng hoặc AI và bộ quy tắc đoán khác nhau vào Chờ duyệt."],
+  luon_hoi:["Luôn hỏi tôi trước khi ghi","Mọi khoản (kể cả AI rất chắc) đều vào Chờ duyệt, chỉ vào sổ khi bạn bấm Ghi sổ."]};
+const luonHoi=()=>typeof S!=="undefined"&&S&&S.cfg&&S.cfg.ai_che_do==="luon_hoi";
+const DK_HTML=`<h3>Điều khoản sử dụng Sổ Sách AI</h3><p class="sub">Phiên bản ${DK_VER.split("-").reverse().join("/")}. Vui lòng đọc trước khi dùng.</p>
+<ol class="dkds">
+<li><b>Sổ Sách AI là công cụ hỗ trợ ghi sổ</b> cho hộ, cá nhân kinh doanh. Ứng dụng <b>không phải dịch vụ tư vấn thuế</b>, không kê khai, không nộp tờ khai thay bạn. Con số cuối cùng trên sổ và trên tờ khai do bạn chịu trách nhiệm.</li>
+<li><b>AI có thể sai.</b> Trợ lý dùng mô hình ngôn ngữ lớn Google Gemini để đọc tin nhắn, ảnh chứng từ, phân biệt <b>tiền cá nhân</b> với <b>doanh thu</b>. Mỗi khoản AI đọc đều có <b>lý do</b> và <b>độ tin cậy</b>; khoản chưa chắc phải qua mục <b>Chờ duyệt</b>. Bạn cần xem lại sổ trước khi dùng cho bất kỳ việc kê khai nào.</li>
+<li><b>Chỉ doanh thu được ghi vào sổ S1a-HKD</b> và cộng vào ngưỡng doanh thu năm. Tiền cá nhân (người thân gửi, vay, trả nợ, lương…) được lọc ra, vẫn xem lại được ở Tất cả giao dịch.</li>
+<li><b>Dữ liệu gửi cho AI:</b> chỉ nội dung bạn gửi (tin nhắn, ảnh, nội dung chuyển khoản) được chuyển tới Gemini qua máy chủ của Sổ Sách AI để xử lý; khóa API không nằm trong trang web. Không gửi mật khẩu, mã OTP, số thẻ vào khung chat.</li>
+<li><b>Nhật ký sử dụng AI:</b> mỗi lượt gọi AI được ghi lại (thời điểm, chức năng, mô hình, kết quả, độ tin cậy, cảnh báo an toàn), <b>không lưu nội dung gốc</b>, trừ đoạn trích ngắn khi hệ thống nghi bị tấn công. Bạn xem nhật ký của mình ở Cài đặt; quản trị viên xem để giám sát chất lượng và an toàn.</li>
+<li><b>Sử dụng đúng mục đích:</b> không cố tình chèn câu lệnh điều khiển AI (prompt injection), không dò khóa, không làm quá tải hệ thống. Nội dung bị nghi tấn công sẽ bị từ chối hoặc chuyển sang duyệt tay. Mỗi tài khoản có giới hạn lượt AI mỗi ngày; hết lượt vẫn ghi sổ được bằng bộ quy tắc.</li>
+<li><b>Quyền của bạn:</b> tải sao lưu, xóa dữ liệu sổ bất cứ lúc nào ở Cài đặt &gt; Dữ liệu; đổi chế độ xác nhận ghi sổ ở Cài đặt &gt; AI & điều khoản.</li>
+</ol>`;
+function moDieuKhoan(){ const d=document.createElement("div"); d.className="dkmodal"; d.setAttribute("role","dialog"); d.setAttribute("aria-modal","true");
+  d.innerHTML=`<div class="card dkbox">${DK_HTML}<div class="row" style="justify-content:flex-end"><button class="btn pri" data-dkdong="1">Đã hiểu</button></div></div>`;
+  d.addEventListener("click",e=>{ if(e.target===d||e.target.closest("[data-dkdong]")) d.remove(); }); document.body.appendChild(d); d.querySelector("[data-dkdong]").focus(); }
+// Nhật ký AI phía trình duyệt (bổ sung cho bảng ai_nhat_ky trên máy chủ; bản demo chỉ có bản này).
+function aiLog(e){ if(typeof S==="undefined"||!S) return; S.ai_log=S.ai_log||[]; S.ai_log.unshift({ts:Date.now(),...e}); if(S.ai_log.length>300) S.ai_log.length=300; }
 // Kênh bán: tách doanh thu sàn (đã bị sàn khấu trừ thuế thay) với doanh thu tự bán (website, mạng xã hội, tại quầy) để kê khai đúng.
 const KENH = {shopee:"Shopee",tiktok:"TikTok Shop",lazada:"Lazada",san_khac:"Sàn khác",web:"Website",mxh:"Mạng xã hội",tai_quay:"Tại quầy",khac:"Chưa rõ kênh"};
 const NHOM_KENH = {shopee:"san",tiktok:"san",lazada:"san",san_khac:"san",web:"web",mxh:"mxh",tai_quay:"tai_quay",khac:"khac"};
@@ -211,7 +233,9 @@ const SUPA = {
   async dsTaiKhoan(){ const {data,error}=await SB.from("profiles").select("*").order("tao_luc",{ascending:false}); if(error) throw this.loi(error); return data.map(a=>({...a,cfg:{...CFG_MD,...(a.cfg||{})}})); },
   async capNhatTK(id,patch){ const {error}=await SB.from("profiles").update(patch).eq("id",id); if(error) throw this.loi(error); },
   async soLieuCua(id){ const {data}=await SB.from("so_lieu").select("data").eq("user_id",id).maybeSingle(); return data?data.data:null; },
-  hopThu(){ return []; }
+  hopThu(){ return []; },
+  async nhatKyAI(){ const {data,error}=await SB.from("ai_nhat_ky").select("luc,ham,che_do,user_id,model,ms,ket_qua,so_gd,tin_cay_tb,diem_injection,dau_hieu,trich").order("luc",{ascending:false}).limit(500); if(error) throw this.loi(error); return data||[]; },
+  async dongYDK(ver){ await SB.from("profiles").update({dieu_khoan_phien_ban:ver,dieu_khoan_luc:new Date().toISOString()}).eq("id",ME.id); }
 };
 const AUTH = (!window.SOSACH_DEMO&&CFG_SB.supabaseUrl&&CFG_SB.supabaseAnonKey)?SUPA:DEMO;
 const LA_DEMO = AUTH===DEMO;
@@ -288,7 +312,9 @@ async function docBangAI(text, md, anh){
     const lr=loaiRieng().map(x=>({ten:x.ten,nhom:x.nhom}));
     const r=await fetch(AI_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+ve,"apikey":CFG_SB.supabaseAnonKey},body:JSON.stringify({text,hom_nay:iso(md),loai_rieng:lr,...(anh?{image:anh.data,mime:anh.mime}:{})})});
     const d=await r.json().catch(()=>({}));
-    if(!r.ok||!d.ok) throw new Error(d.loi||("HTTP "+r.status));
+    if(!r.ok||!d.ok){ aiLog({ham:"doc-giao-dich",che_do:anh?"anh":"tin_nhan",ket_qua:d.het_luot?"het_luot":"loi",loi:String(d.loi||r.status).slice(0,120)}); throw new Error(d.loi||("HTTP "+r.status)); }
+    const at=d.an_toan||{}; aiLog({ham:"doc-giao-dich",che_do:anh?"anh":"tin_nhan",model:d.model,ms:d.ms,ket_qua:(at.diem||0)>=2?"nghi_ngo":"ok",so_gd:(d.giao_dich||[]).length,
+      tin_cay_tb:(d.giao_dich||[]).length?(d.giao_dich.reduce((a,g)=>a+(+g.do_tin_cay||0),0)/d.giao_dich.length):null,diem_injection:at.diem||0,dau_hieu:at.dau_hieu||[]});
     // Đối chiếu với bộ quy tắc: số tiền AI đọc khác số quy tắc thấy rõ ràng thì hạ độ tin cậy để người bán duyệt.
     const soQT=new Set(anh?[]:docQuyTac(chuanHoaNoi(text),md).map(g=>Math.abs(g.so_tien)));
     const ds=(d.giao_dich||[]).map(g=>{ let tc=+g.do_tin_cay||0; let lech=false;
@@ -296,9 +322,53 @@ async function docBangAI(text, md, anh){
       if(soQT.size&&!soQT.has(Math.abs(g.so_tien))){ tc=Math.min(tc,.6); lech=true; }
       const nr=g.nhan?loaiRieng().find(x=>bodau(x.ten)===bodau(g.nhan)):null;
       return {ngay:g.ngay,so_tien:g.so_tien,loai:nr?nr.nhom:g.loai,nhan:nr?nr.id:undefined,kenh:g.kenh&&g.kenh!=="khac"?g.kenh:doanKenh(g.mo_ta||text),nguon:anh?"anh":g.tien_mat?"tien_mat":"tin_nhan",mo_ta:String((anh?"Ảnh: ":"")+(g.mo_ta||text)).slice(0,200),tc:anh?Math.min(tc,.75):tc,phi:0,thue:0,
-        doc:"ai",ly_do:String(g.ly_do||"").replace(/\b(ban_hang|nhap_hang|ca_nhan|khac)\b/g,m=>(LOAI[m]||"chưa rõ").toLowerCase())+(lech?" (số tiền khác với bộ quy tắc, cần bạn xem lại)":"")}; });
-    return {ds,model:d.model,ms:d.ms,chung_tu:d.chung_tu,mo_ta_anh:d.mo_ta_anh};
+        doc:"ai",model:d.model,ai:{loai:g.loai,tc:+g.do_tin_cay||0,model:d.model,ly_do:String(g.ly_do||"").slice(0,200)},ly_do:String(g.ly_do||"").replace(/\b(ban_hang|nhap_hang|ca_nhan|khac)\b/g,m=>(LOAI[m]||"chưa rõ").toLowerCase())+(lech?" (số tiền khác với bộ quy tắc, cần bạn xem lại)":"")}; });
+    return {ds,model:d.model,ms:d.ms,chung_tu:d.chung_tu,mo_ta_anh:d.mo_ta_anh,an_toan:at};
   } finally { clearTimeout(hen); }
+}
+// ===== AI phân biệt TIỀN CÁ NHÂN và DOANH THU (lớp 2) =====
+// Lớp 1 là bộ quy tắc từ khóa (phanLoai) chạy ngay trong trình duyệt. Lớp 2 gửi các khoản tiền VÀO tài khoản ngân hàng
+// cho Gemini (chế độ "phan_loai" của hàm doc-giao-dich) để đọc nội dung chuyển khoản, tên người chuyển, người quen.
+// Hai lớp giống nhau thì tăng độ tin cậy; khác nhau thì luôn đưa vào Chờ duyệt kèm lý do của cả hai. AI lỗi thì giữ lớp 1.
+async function phanLoaiAI(ds){
+  if(!AI_URL||!CFG_SB.supabaseAnonKey||!ds.length) throw new Error("chưa cấu hình máy chủ AI");
+  const ve=await veAI(), ctl=new AbortController(), hen=setTimeout(()=>ctl.abort(),30000);
+  try{
+    const quen=Object.entries(S.quen||{}).slice(0,30).map(([ten,loai])=>({ten,loai}));
+    const r=await fetch(AI_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+ve,"apikey":CFG_SB.supabaseAnonKey},
+      body:JSON.stringify({che_do:"phan_loai",hom_nay:iso(HOM_NAY),nguoi_quen:quen,giao_dich:ds})});
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok||!d.ok||!Array.isArray(d.ket_qua)){ aiLog({ham:"doc-giao-dich",che_do:"phan_loai",ket_qua:d.het_luot?"het_luot":"loi",so_gd:ds.length,loi:String(d.loi||r.status).slice(0,120)}); throw new Error(d.loi||("HTTP "+r.status)); }
+    const at=d.an_toan||{};
+    aiLog({ham:"doc-giao-dich",che_do:"phan_loai",model:d.model,ms:d.ms,ket_qua:(at.diem||0)>=2?"nghi_ngo":"ok",so_gd:d.ket_qua.length,
+      tin_cay_tb:d.ket_qua.length?d.ket_qua.reduce((a,x)=>a+(+x.do_tin_cay||0),0)/d.ket_qua.length:null,diem_injection:at.diem||0});
+    return {kq:d.ket_qua,model:d.model};
+  } finally { clearTimeout(hen); }
+}
+let AI_SOAT=false;
+async function aiSoatTienVao(txs,imLang){
+  const ds=(txs||[]).filter(g=>g&&g.nguon==="sao_ke"&&g.so_tien>0&&!g.ds&&!g.quen&&!g.aiXong&&["da_ghi","cho_duyet"].includes(g.tt)&&g.loai!=="nhap_hang"&&!LA_HOAN(g.mo_ta)).slice(0,40);
+  if(!ds.length||AI_SOAT) return null; AI_SOAT=true;
+  try{
+    const ttCu=new Map(ds.map(g=>[g.id,g.tt]));
+    const {kq,model}=await phanLoaiAI(ds.map(g=>({id:String(g.id),chieu:"vao",so_tien:g.so_tien,noi_dung:String(g.goc||hienND(g)||g.mo_ta).slice(0,250),nguoi:tenNguoi(g.mo_ta)||""})));
+    const dem={ban_hang:0,ca_nhan:0,khac:0,doi:0,lech:0};
+    for(const r of kq){ const g=S.tx.find(t=>String(t.id)===String(r.id)); if(!g||g.tt!==ttCu.get(g.id)) continue; // người bán đã tự xử lý: không ghi đè
+      const qt={loai:g.loai,tc:g.tc}, ai={loai:r.loai,tc:Math.max(0,Math.min(1,+r.do_tin_cay||0)),ly_do:String(r.ly_do||"").slice(0,200),dau_hieu:(r.dau_hieu||[]).slice(0,3),model,nghi:!!r.nghi_tan_cong};
+      g.qt=qt; g.ai=ai; g.doc="ai"; g.aiXong=1; g.model=model;
+      if(ai.loai===qt.loai&&ai.loai!=="khac"){ g.tc=Math.max(qt.tc,ai.tc); g.ly_do=ai.ly_do+" (khớp với bộ quy tắc)"; }
+      else if(qt.loai==="khac"){ g.loai=ai.loai; g.tc=Math.min(ai.tc,.9); g.ly_do=ai.ly_do; }
+      else if(ai.loai==="khac"){ g.tc=Math.min(qt.tc,.6); g.ly_do="AI chưa đủ dấu hiệu để xác nhận: "+ai.ly_do; }
+      else { dem.lech++; g.lech=1; g.loai=ai.tc>qt.tc?ai.loai:qt.loai; g.tc=Math.min(.55,Math.max(ai.tc,qt.tc)); g.ly_do=`Bộ quy tắc đoán ${LOAI[qt.loai].toLowerCase()}, AI đoán ${LOAI[ai.loai].toLowerCase()}: ${ai.ly_do} Bạn chọn giúp nhé.`; }
+      if(ai.nghi) g.tc=Math.min(g.tc,.4);
+      const tt=g.loai!=="khac"&&g.tc>=NGUONG_TU_GHI&&!luonHoi()?"da_ghi":"cho_duyet"; if(tt!==g.tt) dem.doi++; g.tt=tt;
+      dem[g.tt==="cho_duyet"?"khac":g.loai==="ca_nhan"?"ca_nhan":"ban_hang"]++; }
+    log("AI phân loại tiền vào",{so_gd:kq.length,doanh_thu:dem.ban_hang,ca_nhan:dem.ca_nhan,cho_duyet:dem.khac,lech:dem.lech});
+    if(APP==="user"&&AUTH.luuNgaySo) AUTH.luuNgaySo(S).catch(()=>{}); else luu(); if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")) render();
+    if(!imLang) toast(`AI Gemini đã soát ${kq.length} khoản tiền vào: ${dem.ban_hang} doanh thu đã ghi · ${dem.ca_nhan} tiền cá nhân · ${dem.khac} chờ bạn duyệt${dem.lech?` (${dem.lech} khoản AI và quy tắc đoán khác nhau)`:""}`,5200);
+    return dem;
+  }catch(e){ console.warn("AI phân loại tiền vào lỗi, giữ kết quả bộ quy tắc:",e); return null; }
+  finally{ AI_SOAT=false; }
 }
 // ===== Đối soát trùng (core/dedup.py) =====
 function timTrung(g){
@@ -315,7 +385,7 @@ function timTrung(g){
 function ghiNhan(ds){
   const bay=new Date(), gioNay=String(bay.getHours()).padStart(2,"0")+":"+String(bay.getMinutes()).padStart(2,"0");
   for(const g of ds){ if(!g.gio&&g.ngay===iso(bay)) g.gio=gioNay; const tr=timTrung(g);
-    if(tr!=null){ g.tt="trung"; g.trung=tr; } else if(g.loai!=="khac"&&g.tc>=NGUONG_TU_GHI) g.tt="da_ghi"; else g.tt="cho_duyet";
+    if(tr!=null){ g.tt="trung"; g.trung=tr; } else if(g.loai!=="khac"&&g.tc>=NGUONG_TU_GHI&&!luonHoi()) g.tt="da_ghi"; else g.tt="cho_duyet";
     g.id=S.nextId++; S.tx.push(g); }
   return ds;
 }
@@ -328,6 +398,20 @@ function napMau(){
   log("Nạp dữ liệu mẫu"); luu();
 }
 // ===== Cảnh báo ngưỡng (core/threshold.py) =====
+// Tiền vào tài khoản ngân hàng trong năm: tách doanh thu (vào sổ) với tiền cá nhân (không vào sổ) và khoản chưa rõ.
+function tienVaoCard(nam){
+  const vao=S.tx.filter(t=>t.nguon==="sao_ke"&&t.so_tien>0&&!t.ds&&t.tt!=="bo_qua"&&t.ngay.startsWith(nam)); if(!vao.length) return "";
+  const nhom=[["dt","Doanh thu (vào sổ S1a)",t=>t.tt==="da_ghi"&&t.loai==="ban_hang","#62C3A7"],["cn","Tiền cá nhân (lọc ra)",t=>t.loai==="ca_nhan","#9AA3B8"],["cr","Chưa rõ, chờ bạn duyệt",t=>!(t.tt==="da_ghi"&&t.loai==="ban_hang")&&t.loai!=="ca_nhan","#F2BE45"]]
+    .map(([k,ten,f,mau])=>{ const ds=vao.filter(f); return {k,ten,mau,n:ds.length,st:ds.reduce((a,t)=>a+t.so_tien,0)}; });
+  const tong=nhom.reduce((a,x)=>a+x.st,0)||1, nAI=vao.filter(t=>t.ai).length, lech=vao.filter(t=>t.ai&&t.qt&&t.ai.loai!==t.qt.loai&&t.qt.loai!=="khac"&&t.ai.loai!=="khac").length;
+  const chuaSoat=vao.filter(t=>!t.ai&&!t.quen&&["da_ghi","cho_duyet"].includes(t.tt)).length;
+  return `<div class="card tienvao"><div class="row" style="justify-content:space-between;align-items:flex-start"><div><h3 style="margin:0">${ic("bank",24)}Tiền vào tài khoản: doanh thu hay tiền cá nhân?</h3>
+   <p class="sub" style="font-size:.85rem;margin:.3em 0 0">Hộ kinh doanh thường dùng chung một tài khoản. Chỉ phần <b>doanh thu</b> được ghi vào sổ và cộng vào ngưỡng; tiền người thân gửi, vay, trả nợ… được lọc ra.</p></div>
+   ${chuaSoat?`<button class="btn sm" data-act="aisoat">${ic("spark",18)}Cho AI soát ${chuaSoat} khoản</button>`:""}</div>
+   <div class="tvbar">${nhom.map(x=>x.st?`<i style="width:${x.st/tong*100}%;background:${x.mau}" title="${x.ten}: ${tien(x.st)}"></i>`:"").join("")}</div>
+   <div class="tvds">${nhom.map(x=>`<div><span class="dot" style="background:${x.mau}"></span><span>${x.ten}</span><b>${tien(x.st)}</b><small>${x.n} khoản</small></div>`).join("")}</div>
+   <p class="sub" style="font-size:.8rem;margin:.4em 0 0">${ic("spark",14)} ${nAI} khoản đã được AI Gemini soát lần 2 (lớp 2) sau bộ quy tắc từ khóa (lớp 1)${lech?`; ${lech} khoản hai lớp đoán khác nhau đã đưa vào Chờ duyệt`:""}. <a href="#cho-duyet">Mở Chờ duyệt</a></p></div>`;
+}
 function tongQuan(heso=1){
   const nam=String(HOM_NAY.getFullYear()), nguong=S.cfg.nguong;
   const tn=S.tx.filter(t=>t.tt==="da_ghi"&&t.ngay.startsWith(nam));
@@ -410,7 +494,7 @@ function hienND(t){ const m=String(t.mo_ta||""); if(t.nguon!=="sao_ke") return m
 function gioTx(t){ if(t.gio) return t.gio; const s=String(t.goc||t.mo_ta||""), m=s.match(/\b\d{6,8}[-\s]?(\d{1,2}:\d{2})(?::\d{2})?\b/)||s.match(/\b(\d{1,2}:\d{2}):\d{2}\b/); return m?m[1].padStart(5,"0"):""; }
 /* Từ khóa bổ sung (ngoài danh sách quản trị viên đặt) để nhận ra tiền bán hàng / tiền cá nhân trong nội dung không dấu */
 const SP_TU="banh|hoa|ao|quan|dam|giay|dep|tui|vi|non|mu|my pham|son|kem|nuoc hoa|tra sua|cafe|ca phe|com|bun|pho|xoi|che|trai cay|rau|thit|hai san|do an|do uong|banh mi|banh kem|hang|don|sp|san pham|sach|do choi|phu kien|dien thoai|op lung|nail|spa|combo|ship";
-const KW_BAN=new RegExp("(^|[^a-z0-9])((tra|gui|chuyen|ck|thanh toan|tt)\\s+tien\\s+(?!nha|dien|nuoc|hoc|an |tro|no|vay|muon|me|bo)\\w+|tien\\s+("+SP_TU+")|(ban|mua|dat|coc|order|thanh toan|tt)\\s+("+SP_TU+")|dat coc|tien coc|ma don|don\\s*\\d+|dh\\s*\\d+|cod)([^a-z0-9]|$)");
+const KW_BAN=new RegExp("(^|[^a-z0-9])((tra|gui|chuyen|ck|thanh toan|tt)\\s+tien\\s+(?!nha|dien|nuoc|hoc|an |tro|no|vay|muon|me|bo(?!\\s+("+SP_TU+")([^a-z0-9]|$)))\\w+|tien\\s+(bo\\s+)?("+SP_TU+")|(ban|mua|dat|coc|order|thanh toan|tt)\\s+("+SP_TU+")|dat coc|tien coc|ma don|don\\s*\\d+|dh\\s*\\d+|cod)([^a-z0-9]|$)");
 const KW_CN=new RegExp("(^|[^a-z0-9])((me|ma|bo|ba|ong|noi|ngoai|co|chu|di|cau|vo|chong|con)\\s+(gui|chuyen|cho|ck)|gui me|gui bo|tien nha|tien tro|hoc phi|sinh hoat|tien an|luong|thuong tet|li xi|mung cuoi|dam cuoi|dam hieu|tra no|cho muon|muon tien|vay tien)([^a-z0-9]|$)");
 const knSrc=k=>k==="sepay"?["sepay","SePay","#2667FF","nh"]:[...NH.map(x=>[...x,"nh"]),...SAN.map(x=>[x[0],x[1],x[2],"san"])].find(x=>x[0]===k);
 const MONO={sepay:"SE",vcb:"VCB",tcb:"TCB",mb:"MB",bidv:"BIDV",ctg:"VTB",acb:"ACB",tpb:"TPB",vpb:"VPB",shopee:"SP",tiktok:"TT",lazada:"LZ"};
@@ -456,6 +540,7 @@ function ghiNhanKN(ds){ const out=[];
     if(g.ma && S.tx.some(t=>t.ma===g.ma)) continue;
     const n=g.nguon==="sao_ke"&&g.so_tien>0&&tenNguoi(g.mo_ta); if(n&&S.quen&&S.quen[n]){ g.loai=S.quen[n]; g.tc=.9; g.quen=n; }
     out.push(...ghiNhan([g])); }
+  if(APP==="user"&&out.length) setTimeout(()=>aiSoatTienVao(out),0); // lớp 2: AI soát tiền vào, chạy nền
   return out; }
 // ---- đọc file CSV sao kê / báo cáo sàn ----
 function tachCSV(txt){ const sep=(txt.split("\n")[0].match(/;/g)||[]).length>(txt.split("\n")[0].match(/,/g)||[]).length?";":",";
@@ -654,7 +739,7 @@ async function nhanSePay(im){ if(SP.dang||!S||APP!=="user"||!S.kn?.sepay?.on) re
   }catch(e){ SP.loi="Không lấy được từ SePay: "+(e.message||e); if(!im) toast(SP.loi); return 0; }
   finally{ SP.dang=false; if(!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")) render(); } }
 function spNapKhoa(){ if(!S?.kn?.sepay?.on||SP.khoa||SP.napK) return; SP.napK=1; SPAPI.khoa(false).then(k=>{ SP.khoa=k; render(); }).catch(e=>{ SP.loi="Không tải được khóa: "+(e.message||e); SP.napK=0; }); }
-function spTuDong(){ clearInterval(SP.hen); SP.khoa=""; SP.napK=0; spNapKhoa(); SP.hen=setInterval(()=>{ if(document.visibilityState==="visible") nhanSePay(true); },60000); setTimeout(()=>nhanSePay(true),1200); }
+function spTuDong(){ clearInterval(SP.hen); SP.khoa=""; SP.napK=0; spNapKhoa(); SP.hen=setInterval(()=>{ if(document.visibilityState==="visible") nhanSePay(true); },60000); setTimeout(()=>nhanSePay(true).finally(()=>{ const sot=(S?.tx||[]).filter(g=>g.nguon==="sao_ke"&&g.tt==="cho_duyet"&&!g.aiXong&&g.so_tien>0).slice(-40); if(sot.length) aiSoatTienVao(sot,true); }),1200); }
 function spCard(){ const v=S.kn.sepay||{}, on=!!v.on; if(on) setTimeout(spNapKhoa,0);
   const buoc=`<ol class="sub spbuoc"><li>Đăng ký miễn phí ở <a href="https://my.sepay.vn/register" target="_blank" rel="noopener">my.sepay.vn</a>, liên kết tài khoản ngân hàng nhận tiền bán hàng.</li>
    <li>Vào <b>Webhooks</b>, bấm <b>Thêm webhook</b>, chọn sự kiện <b>Có tiền vào</b> (thêm tiền ra nếu ngân hàng hỗ trợ).</li>
@@ -717,7 +802,7 @@ const PAGES_SELLER=[["tro-ly","chat","Trợ lý ghi sổ","Hằng ngày"],["tong
   ["so-sach","ledger","Sổ doanh thu – chi phí","Sổ sách"],["ket-noi","bank","Ngân hàng & sàn","Sổ sách"],["giao-dich","receipt","Tất cả giao dịch","Sổ sách"],["nhac-viec","bell","Nhắc việc","Sổ sách"],
   ["hoi-dap","law","Hỏi đáp quy định","Hỗ trợ"],["cai-dat","gear","Cài đặt","Hỗ trợ"]];
 const PAGES_ADMIN=[["quan-tri","shield","Bảng điều khiển","Quản trị"],["tai-khoan","user","Tài khoản & hộ KD","Quản trị"],["van-ban","doc","Văn bản pháp lý","Quản trị"],["quy-tac","sliders","Quy tắc phân loại","Quản trị"],
-  ["nhat-ky","clip","Nhật ký","Quản trị"]];
+  ["nhat-ky","clip","Nhật ký","Quản trị"],["nhat-ky-ai","spark","Nhật ký AI","Quản trị"]];
 const cho = () => S.tx.filter(t=>t.tt==="cho_duyet"||t.tt==="trung");
 // Giao diện: sáng/tối + cỡ chữ, lưu trên máy
 const MAU_CHU_DAO=[["xanh","Xanh dương","#2667FF","#BDE0FE"],["tim","Tím","#6A4FE0","#DCD3FF"],["la","Xanh lá","#18874F","#C7EDD7"],["cam","Cam đào","#D4562A","#FFD9C7"],["hong","Hồng","#C93A72","#FFD3E3"],["xam","Xám than","#3F4A5A","#DDE1E7"]];
@@ -769,6 +854,7 @@ function pTongQuan(){
   if(tq.muc==="da_vuot") h+=`<div class="alert a-bad">${ic("stop",26)}<span><b>Đã vượt ngưỡng.</b> Cần kiểm tra nghĩa vụ thuế và hóa đơn điện tử với cơ quan thuế.</span></div>`;
   else if(tq.muc==="sap_cham") h+=`<div class="alert ${tq.moc>=3?"a-bad":"a-warn"}">${ic("warn",26)}<span><b>${tq.moc?`${TEN_MOC[Math.min(tq.moc,3)-1]}: đã qua mốc ${Math.round(mocs[tq.moc-1]*100)}% ngưỡng.`:"Sắp chạm ngưỡng."}</b> ${tq.cham?`Dự kiến chạm vào ngày <b>${vn(iso(tq.cham))}</b>. `:""}Nên chuẩn bị sổ sách, chứng từ và hỏi cơ quan thuế về nghĩa vụ khi vượt ngưỡng.</span></div>`;
   else h+=`<div class="alert a-ok">${ic("check",26)}<span><b>An toàn.</b> Với tốc độ bán này, năm nay chưa chạm ngưỡng. Vẫn cần ghi sổ đầy đủ theo quy định.</span></div>`;
+  h+=tienVaoCard(nam);
   h+=`<div class="card"><div class="grid g2" style="align-items:center"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="chip">${ic("orb",30)}</span><div><b>Giả lập kịch bản</b><div class="sub" style="font-size:.85rem">Từ nay doanh thu mỗi ngày bằng <b>${S.heso.toFixed(1)}×</b> hiện tại. Dự báo dùng trung bình ngày, chưa tính mùa vụ. Thử hạ ngưỡng ở Cài đặt để xem cảnh báo.</div></div></div>
    <input id="heso" type="range" min="0.5" max="4" step="0.1" value="${S.heso}" aria-label="Hệ số giả lập"></div></div>`;
   const ban=S.tx.filter(t=>t.tt==="da_ghi"&&t.loai==="ban_hang"&&t.ngay.startsWith(nam)); const bn={}; ban.forEach(t=>bn[t.nguon]=(bn[t.nguon]||0)+t.so_tien);
@@ -782,7 +868,7 @@ function pTongQuan(){
   return h+foot;
 }
 function ttPill(t){ if(t.ds) return pill("Tiền sàn về, đã đối soát","p-info"); return (t.tt==="da_ghi"&&t.loai==="ca_nhan")?pill("Đã lọc ra, không vào sổ","p-mute"):pill(TT[t.tt],TT_P[t.tt]); }
-function txRow(t){ return `<div class="tx"><div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px">${ic({ban_hang:"bag",nhap_hang:"box",ca_nhan:"family",khac:"orb"}[t.loai]||"orb",30)}<div>${loaiPill(t)}${t.loai==="ban_hang"&&kenhCua(t)!=="khac"?pill(KENH[kenhCua(t)],"p-info"):""}${ttPill(t)}<div class="d">${vn(t.ngay)}${gioTx(t)?" "+gioTx(t):""} · ${NGUON[t.nguon]||t.nguon} · ${esc(hienND(t).slice(0,70))}</div></div></div><div class="a">${tien(t.so_tien)}</div></div>`; }
+function txRow(t){ return `<div class="tx"><div class="row" style="flex-wrap:nowrap;align-items:flex-start;gap:10px">${ic({ban_hang:"bag",nhap_hang:"box",ca_nhan:"family",khac:"orb"}[t.loai]||"orb",30)}<div>${loaiPill(t)}${t.loai==="ban_hang"&&kenhCua(t)!=="khac"?pill(KENH[kenhCua(t)],"p-info"):""}${ttPill(t)}${aiPill(t)}<div class="d">${vn(t.ngay)}${gioTx(t)?" "+gioTx(t):""} · ${NGUON[t.nguon]||t.nguon} · ${esc(hienND(t).slice(0,70))}</div></div></div><div class="a">${tien(t.so_tien)}</div></div>`; }
 
 let PET={tt:"cho",msg:""}, THEM_LOAI=false;
 function petSvg(){ return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFC6FF"/><stop offset="1" stop-color="#8B7CF6"/></linearGradient><linearGradient id="pp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#EDE9FF"/></linearGradient></defs>
@@ -827,16 +913,18 @@ function pChoDuyet(){
   const ds=cho();
   let h=`<div><div class="ph"><span class="chip">${ic("check",30)}</span><h1>Chờ duyệt</h1></div><p class="sub">Bé Sổ chưa chắc những khoản này. Xem nhanh rồi bấm Ghi sổ, cần thì bấm Sửa.</p></div>`;
   if(!ds.length) return h+`<div class="card cdtrong">${ic("check",56)}<b>Không còn khoản nào cần duyệt</b><span class="sub">Khoản mới mà Bé Sổ chưa chắc sẽ hiện ở đây.</span><a class="btn" href="#tro-ly" style="text-decoration:none">${ic("chat",20)}Về Trợ lý</a></div>`+foot;
-  const doan=ds.filter(t=>t.tt==="cho_duyet"&&t.loai!=="khac"), tong=ds.reduce((a,t)=>a+t.so_tien,0), trung=ds.filter(t=>t.tt==="trung").length, chuaRo=ds.filter(t=>t.loai==="khac").length;
+  const doan=ds.filter(t=>t.tt==="cho_duyet"&&t.loai!=="khac"&&!t.lech&&!(t.ai&&t.ai.nghi)), tong=ds.reduce((a,t)=>a+t.so_tien,0), trung=ds.filter(t=>t.tt==="trung").length, chuaRo=ds.filter(t=>t.loai==="khac").length;
   h+=`<div class="card cdtom"><div class="cdso"><div><span class="l">Cần duyệt</span><b>${ds.length} khoản</b></div><div><span class="l">Tổng tiền</span><b>${tien(tong)}</b></div><div><span class="l">Chưa rõ loại</span><b>${chuaRo}</b></div><div><span class="l">Nghi trùng</span><b>${trung}</b></div></div>${doan.length?`<button class="btn pri" data-act="duyetnhanh">${ic("check",20)}Ghi nhanh ${doan.length} khoản đã đoán loại</button>`:""}</div>`;
   const ICL={ban_hang:"bag",nhap_hang:"box",ca_nhan:"family",khac:"spark"};
   return h+`<div class="cdds">`+ds.map(t=>{ const g=S.tx.find(x=>x.id===t.trung), mo=SUA.has(t.id), ke=kenhCua(t), pt=Math.round((t.tc||0)*100), mt=String(hienND(t)||"").trim(), moTa=mt&&mt.replace(/\D/g,"")!==String(Math.abs(t.so_tien))?mt:"";
     return `<article class="card cd ${t.tt==="trung"?"cdtrung":""} ${mo?"mo":""}"><div class="cdmain">
      <span class="cdic l-${t.loai}">${ic(ICL[t.loai]||"spark",30)}</span>
-     <div class="cdnd"><div class="cdtop"><b class="cdtien ${t.so_tien<0?"am":""}">${tien(t.so_tien)}</b>${t.loai!=="khac"?pill((tenNhan(t)||LOAI[t.loai])+" · đoán",LOAI_P[t.loai]):pill("Chưa rõ loại","p-vio")}${t.loai==="ban_hang"&&ke!=="khac"?pill(KENH[ke],"p-info"):""}</div>
+     <div class="cdnd"><div class="cdtop"><b class="cdtien ${t.so_tien<0?"am":""}">${tien(t.so_tien)}</b>${t.loai!=="khac"?pill((t.loai==="ca_nhan"&&!t.nhan?"Tiền cá nhân":(tenNhan(t)||LOAI[t.loai]))+" · đoán",t.loai==="ca_nhan"?"p-cn":LOAI_P[t.loai]):pill("Chưa rõ loại","p-vio")}${t.loai==="ban_hang"&&ke!=="khac"?pill(KENH[ke],"p-info"):""}</div>
       ${moTa?`<div class="cdmt">“${esc(moTa)}”</div>`:""}
       <div class="cdmeta">${ic("cal",16)}${vn(t.ngay)}<span>·</span>${NGUON[t.nguon]||t.nguon}<span>·</span><span class="tcbar" title="Độ chắc chắn của AI"><i style="width:${pt}%;background:${pt>=80?"#62C3A7":pt>=60?"#F2BE45":"#EE8099"}"></i></span>AI chắc ${pt}%</div>
       ${t.ly_do?`<div class="cdai">${ic("spark",16)}<span>${esc(t.ly_do)}</span></div>`:""}
+      ${t.ai&&t.qt?`<div class="cdlop"><span><small>Lớp 1 · Bộ quy tắc</small><b>${LOAI[t.qt.loai]}</b> ${Math.round(t.qt.tc*100)}%</span><span><small>Lớp 2 · AI ${esc(t.ai.model||"Gemini")}</small><b>${LOAI[t.ai.loai]}</b> ${Math.round(t.ai.tc*100)}%</span>${(t.ai.dau_hieu||[]).length?`<span class="cddh">Dấu hiệu: ${t.ai.dau_hieu.map(x=>`<i>${esc(x)}</i>`).join("")}</span>`:""}</div>`:""}
+      ${t.ai&&t.ai.nghi?`<div class="cdai warn">${ic("warn",16)}<span>Nội dung chuyển khoản có câu giống lệnh điều khiển AI. Hệ thống không tự ghi, bạn kiểm tra giúp.</span></div>`:""}
       ${t.tt==="trung"?`<div class="cdai warn">${ic("warn",16)}<span>Giống GD${String(t.trung).padStart(5,"0")}: ${esc(g?g.mo_ta:"")}</span></div>`:""}</div>
      <div class="cdbtn"><button class="btn pri" data-ghi="${t.id}">${ic("check",18)}Ghi sổ</button><button class="btn ${mo?"on":""}" data-act="suagd" data-id="${t.id}" aria-expanded="${mo}">${ic("sliders",18)}${mo?"Xong":"Sửa"}</button><button class="btn ghost" data-xn="${t.id}:bo_qua">${t.tt==="trung"?"Trùng, bỏ":"Bỏ qua"}</button></div></div>
     <div class="dsua" ${mo?"":"hidden"}><div class="fld"><label for="st${t.id}">Số tiền</label><input id="st${t.id}" type="number" step="1000" value="${t.so_tien}"></div><div class="fld"><label for="ng${t.id}">Ngày</label><input id="ng${t.id}" type="date" value="${t.ngay}"></div>
@@ -953,6 +1041,26 @@ const MO_CD=new Set(["ho-so"]);
 document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.classList&&d.classList.contains("acc")) d.open?MO_CD.add(d.dataset.k):MO_CD.delete(d.dataset.k); },true);
 function muc(k,icn,ten,tom,body){ return `<details class="card acc" data-k="${k}" ${MO_CD.has(k)?"open":""}><summary><span class="chip">${ic(icn,26)}</span><span class="acct"><b>${ten}</b><small>${tom}</small></span><span class="accv" aria-hidden="true"></span></summary><div class="accb">${body}</div></details>`; }
 const ruot=html=>html.replace(/^<div class="card"><h3>[\s\S]*?<\/h3>/,"").replace(/<\/div>\s*$/,"");
+// Màn hình bắt buộc lần đầu (và khi điều khoản đổi phiên bản): đọc điều khoản, tick 3 xác nhận, chọn cách AI ghi sổ.
+function pDongYDK(){ const che=S.cfg.ai_che_do||"tu_ghi", cu=S.cfg.dk;
+  return `<div class="card dkbox dktrang"><div class="row" style="flex-wrap:nowrap;gap:12px;align-items:center"><span class="chip">${ic("shield",30)}</span><div><h1 style="margin:0;font-size:1.35rem">${cu?"Điều khoản đã cập nhật":"Trước khi bắt đầu"}</h1><p class="sub" style="margin:.2em 0 0">Đọc và xác nhận để dùng trợ lý AI ghi sổ.</p></div></div>
+   <div class="dkcuon">${DK_HTML}</div>
+   <div class="dkxn"><label class="chk"><input type="checkbox" id="dk1"><span>Tôi đã đọc và đồng ý <b>Điều khoản sử dụng</b> phiên bản ${DK_VER.split("-").reverse().join("/")}.</span></label>
+   <label class="chk"><input type="checkbox" id="dk2"><span>Tôi hiểu <b>AI có thể sai</b>; tôi sẽ kiểm tra sổ và tự chịu trách nhiệm khi kê khai. Sổ Sách AI không tư vấn thuế.</span></label>
+   <label class="chk"><input type="checkbox" id="dk3"><span>Tôi đồng ý nội dung tôi gửi được xử lý bằng <b>Google Gemini</b> và mỗi lượt gọi AI được <b>ghi nhật ký</b> (không lưu nội dung gốc).</span></label></div>
+   <div class="fld" style="margin-top:12px"><label>Khi AI đọc xong một khoản tiền, bạn muốn:</label>${Object.entries(AI_CHE).map(([k,[t,mt]])=>`<label class="radio"><input type="radio" name="aiche" value="${k}" ${che===k?"checked":""}><span><b>${t}</b><small>${mt}</small></span></label>`).join("")}<p class="sub" style="font-size:.8rem">Đổi lại bất cứ lúc nào ở Cài đặt &gt; AI & điều khoản.</p></div>
+   <div class="row" style="justify-content:space-between;margin-top:8px"><button class="btn ghost" data-act="logout">Không đồng ý, đăng xuất</button><button class="btn pri" data-act="dkdongy">${ic("check",20)}Đồng ý và bắt đầu</button></div></div>`; }
+// Nhật ký AI: người bán xem lượt của mình (máy chủ + trình duyệt); quản trị viên xem toàn hệ thống.
+let AI_NK={ds:null,nap:0,loi:""};
+async function napNhatKyAI(veLai){ if(AI_NK.nap) return; AI_NK.nap=1; try{ AI_NK.ds=AUTH.nhatKyAI?await AUTH.nhatKyAI():null; AI_NK.loi=""; }catch(e){ AI_NK.ds=null; AI_NK.loi=e.message||String(e); } if(veLai) render(); }
+const KQ_AI={ok:["Thành công","p-ok"],loi:["Lỗi, dùng bộ quy tắc","p-warn"],het_luot:["Hết lượt","p-mute"],chan:["Đã chặn","p-bad"],nghi_ngo:["Nghi tấn công","p-bad"]};
+const CD_AI={tin_nhan:"Đọc tin nhắn",anh:"Đọc ảnh chứng từ",phan_loai:"Phân loại tiền vào",hoi_dap:"Hỏi đáp Bé Sổ"};
+function aiRows(ds,coTK){ return ds.length?`<div class="tblw"><table><thead><tr><th>Thời gian</th>${coTK?"<th>Tài khoản</th>":""}<th>Chức năng</th><th>Mô hình</th><th class="n">Thời gian xử lý</th><th class="n">Số khoản</th><th class="n">Tin cậy TB</th><th>Kết quả</th><th>An toàn</th></tr></thead><tbody>${ds.map(r=>`<tr><td>${ngayGio(r.luc||r.ts)}</td>${coTK?`<td>${esc(r.tk||"Bản dùng thử")}</td>`:""}<td>${CD_AI[r.che_do]||esc(r.che_do||r.ham||"")}</td><td><small>${esc(r.model||"–")}</small></td><td class="n">${r.ms!=null?(r.ms/1000).toFixed(1).replace(".",",")+" s":"–"}</td><td class="n">${r.so_gd??"–"}</td><td class="n">${r.tin_cay_tb!=null?Math.round(r.tin_cay_tb*100)+"%":"–"}</td><td>${pill(...(KQ_AI[r.ket_qua]||[r.ket_qua,"p-mute"]))}</td><td>${(r.diem_injection||0)>0?`<span title="${esc((r.dau_hieu||[]).join("; "))}">${pill("Điểm "+r.diem_injection,(r.diem_injection>=2?"p-bad":"p-warn"))}</span>${r.trich?`<div class="sub" style="font-size:.74rem;max-width:240px">“${esc(r.trich)}”</div>`:""}`:"–"}</td></tr>`).join("")}</tbody></table></div>`:'<p class="sub">Chưa có lượt gọi AI nào.</p>'; }
+function aiCaiDat(){ const che=S.cfg.ai_che_do||"tu_ghi"; if(!LA_DEMO&&AI_NK.ds==null&&!AI_NK.nap) setTimeout(()=>napNhatKyAI(true),0);
+  const ds=(AI_NK.ds&&AI_NK.ds.length?AI_NK.ds:(S.ai_log||[])).slice(0,30);
+  return `<div class="fld"><label>Khi AI đọc xong một khoản tiền</label>${Object.entries(AI_CHE).map(([k,[t,mt]])=>`<label class="radio"><input type="radio" name="aiche2" data-aiche="${k}" ${che===k?"checked":""}><span><b>${t}</b><small>${mt}</small></span></label>`).join("")}</div>
+   <p class="sub" style="font-size:.85rem">Đã đồng ý điều khoản phiên bản <b>${esc(S.cfg.dk?S.cfg.dk.split("-").reverse().join("/"):"–")}</b>${S.cfg.dk_luc?` lúc ${ngayGio(S.cfg.dk_luc)}`:""}. <a href="#" data-act="dkxem">Xem lại điều khoản</a></p>
+   <div class="subbox" style="margin-top:10px"><b>Nhật ký sử dụng AI của bạn</b><p class="sub" style="font-size:.84rem">Mỗi lần trợ lý gọi Gemini được ghi lại: lúc nào, làm gì, mô hình nào, kết quả và cảnh báo an toàn. Không lưu nội dung tin nhắn.${LA_DEMO?" Bản demo lưu nhật ký trong trình duyệt.":""}</p>${aiRows(ds,false)}</div>`; }
 function pCaiDat(){
   const c=ME.cfg, bat=(MFA.ds||[]).some(f=>f.status==="verified");
   return `<div><div class="ph"><span class="chip">${ic("gear",30)}</span><h1>Cài đặt</h1></div><p class="sub">Bấm vào từng mục để mở hoặc thu gọn.</p></div><div class="accds">`+
@@ -967,6 +1075,7 @@ function pCaiDat(){
      <div class="fld" style="margin-top:12px"><label>Cỡ chữ toàn trang</label><div class="seg">${[[.9,"Nhỏ"],[1,"Vừa"],[1.12,"Lớn"],[1.25,"Rất lớn"],[1.4,"Cực lớn"]].map(([k,t])=>`<button class="btn sm ${GD.fs===k?"pri":"ghost"}" data-gdfs="${k}" aria-pressed="${GD.fs===k}" style="font-size:${k}em">${t}</button>`).join("")}</div>
      <p class="sub" style="margin-top:8px">Hoặc bấm <b>A−</b> / <b>A+</b> để chỉnh từng bước: <button class="btn sm ghost" data-gdfs="-">A−</button> <button class="btn sm ghost" data-gdfs="+">A+</button></p></div>`)+
    muc("linh-vat","user","Linh vật",(GD.pet===false?"Đang tắt":esc((LINH_VAT.find(x=>x[0]===LV())||[])[1]||"")),`<div class="fld" style="margin-bottom:12px"><label>Hiện linh vật ở góc màn hình</label><div class="seg">${[[true,"Bật"],[false,"Tắt"]].map(([k,t])=>`<button class="btn sm ${(GD.pet!==false)===k?"pri":"ghost"}" data-gdpet="${k}" aria-pressed="${(GD.pet!==false)===k}">${t}</button>`).join("")}</div><p class="sub" style="font-size:.8rem;margin-top:6px">Tắt thì Bé Sổ không hiện ở góc màn hình nữa. Bạn vẫn hỏi Bé Sổ được ở trang Trợ lý ghi sổ.</p></div><p class="sub" style="margin:0 0 10px">Chọn bạn đồng hành ở góc màn hình. Tên trợ lý vẫn là Bé Sổ.</p><div class="lvds">${LINH_VAT.map(([k,t,m])=>`<button class="lvchon" data-lv="${k}" aria-pressed="${LV()===k}"><img src="assets/${k}/vaytay.webp" alt="" loading="lazy"><b>${esc(t)}</b><small>${esc(m)}</small>${LV()===k?`<span class="pill p-ok">Đang dùng</span>`:""}</button>`).join("")}</div><p class="sub" style="font-size:.8rem;margin-top:10px">Lựa chọn được lưu cùng tài khoản. Nhóm sẽ bổ sung thêm linh vật.</p>`)+
+   muc("ai","spark","AI & điều khoản",esc(AI_CHE[S.cfg.ai_che_do||"tu_ghi"][0])+" · nhật ký "+((S.ai_log||[]).length)+" lượt",aiCaiDat())+
    muc("mat-khau","shield","Đổi mật khẩu","Mật khẩu ít nhất 8 ký tự, có chữ và số",`<div class="grid g4" style="align-items:end"><div class="fld"><label for="mk_cu">Mật khẩu hiện tại</label><input id="mk_cu" type="password" autocomplete="current-password"></div><div class="fld"><label for="mk_moi">Mật khẩu mới</label><input id="mk_moi" type="password" autocomplete="new-password"></div><div class="fld"><label for="mk_moi2">Nhập lại</label><input id="mk_moi2" type="password" autocomplete="new-password"></div><button class="btn" data-act="doimk">${ic("lock",20)}Đổi mật khẩu</button></div>`)+
    muc("quan-tri","gear","Cấu hình do quản trị viên đặt",`${NGANH[c.nganh]||c.nganh} · thuế sàn ${(THUE_SAN*100).toFixed(1).replace(".",",")}%`,`<div class="grid g2" style="gap:10px">${[["Ngành nghề",NGANH[c.nganh]||c.nganh],["Thuế sàn khấu trừ (ước tính)",(THUE_SAN*100).toFixed(1).replace(".",",")+"%"],["Ngưỡng doanh thu năm",gon(c.nguong)],["Cảnh báo sớm từ",Math.round(c.canh_bao*100)+"% ngưỡng"],["Tự ghi sổ khi chắc từ",Math.round(c.tu_ghi*100)+"%"],["Nguồn được kết nối",c.nguon?c.nguon.length+" nguồn":"Tất cả"]].map(([l,v])=>`<div class="mini"><div class="l">${l}</div><b>${esc(v)}</b></div>`).join("")}</div>
    <p class="sub" style="font-size:.8rem;margin-bottom:0">Thấy chưa đúng với hộ của bạn (ví dụ bạn bán dịch vụ, không bán hàng hóa)? Báo quản trị viên để chỉnh.</p>`)+
@@ -1012,6 +1121,24 @@ function pQuyTac(){
   <tr><td>Ngưỡng doanh thu năm mặc định</td><td>1 tỷ</td><td>Đặt riêng từng hộ ở trang Tài khoản</td></tr><tr><td>Mức cảnh báo sớm mặc định</td><td>80%</td><td>So với ngưỡng, đặt riêng từng hộ</td></tr>
   <tr><td>Ngưỡng tự ghi sổ mặc định</td><td>80%</td><td>Thấp hơn thì vào hàng chờ duyệt</td></tr><tr><td>Số ngày khớp trùng</td><td>1</td><td>Hai khoản cùng tiền lệch tối đa 1 ngày</td></tr></tbody></table></div>`+foot;
 }
+function pNhatKyAI(){
+  if(!LA_DEMO&&AI_NK.ds==null&&!AI_NK.nap) setTimeout(()=>napNhatKyAI(true),0);
+  const tuMay=AI_NK.ds!=null&&!LA_DEMO;
+  const ds=tuMay?AI_NK.ds.map(r=>({...r,tk:(ADM.ds.find(a=>a.id===r.user_id)||{}).email||(r.user_id?"(đã xóa)":"Bản dùng thử")}))
+    :ADM.ds.flatMap(a=>((ADM.so[a.id]&&ADM.so[a.id].ai_log)||[]).map(l=>({...l,tk:a.email}))).sort((x,y)=>(y.ts||0)-(x.ts||0));
+  const n=ds.length, ok=ds.filter(r=>r.ket_qua==="ok").length, loi=ds.filter(r=>r.ket_qua==="loi").length, xau=ds.filter(r=>["chan","nghi_ngo"].includes(r.ket_qua)).length;
+  const tc=ds.filter(r=>r.tin_cay_tb!=null), tcTB=tc.length?tc.reduce((a,r)=>a+(+r.tin_cay_tb),0)/tc.length:0, msA=ds.filter(r=>r.ms), msTB=msA.length?msA.reduce((a,r)=>a+r.ms,0)/msA.length:0;
+  const cd=Object.keys(CD_AI).map(k=>[CD_AI[k],ds.filter(r=>r.che_do===k).length]), mx=Math.max(1,...cd.map(x=>x[1]));
+  const md={}; ds.forEach(r=>{ if(r.model) md[r.model]=(md[r.model]||0)+1; });
+  return `<div><div class="ph"><span class="chip">${ic("spark",30)}</span><h1>Nhật ký sử dụng AI</h1></div><p class="sub">Mỗi lượt gọi mô hình ngôn ngữ (Google Gemini) qua máy chủ: ai gọi, chức năng, mô hình, thời gian, độ tin cậy, kết quả và cảnh báo prompt injection. Không lưu nội dung tin nhắn.</p></div>
+  <div class="row" style="justify-content:space-between"><span class="sub" style="font-size:.84rem">${tuMay?`Nguồn: bảng <b>ai_nhat_ky</b> trên máy chủ (500 lượt gần nhất).`:LA_DEMO?`Chế độ demo: gộp nhật ký trong trình duyệt của các tài khoản demo trên máy này.`:`Chưa đọc được bảng ai_nhat_ky${AI_NK.loi?" ("+esc(AI_NK.loi)+")":""}; đang gộp nhật ký phía trình duyệt.`}</span>${LA_DEMO?"":`<button class="btn sm" data-act="ainap">Tải lại</button>`}</div>
+  <div class="grid g4">${kpiCard("spark","Lượt gọi AI",`${n}`,`${ok} thành công · ${loi} lỗi (quay về bộ quy tắc)`,null)}
+   <div class="card kpi"><div class="row" style="flex-wrap:nowrap;justify-content:space-between"><div><div class="l">Độ tin cậy trung bình</div><div class="s">${tc.length} lượt có số khoản</div></div>${ring(tcTB*100,"var(--c1)",84)}</div></div>
+   ${kpiCard("clock","Thời gian xử lý TB",(msTB/1000).toFixed(1).replace(".",",")+" giây",Object.entries(md).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([k,v])=>esc(k)+": "+v).join(" · ")||"–",null)}
+   <div class="card kpi"><div class="top"><span class="chip">${ic("shield",30)}</span></div><div class="l">Nghi prompt injection</div><div class="v">${xau}</div><div class="s">bị chặn hoặc chuyển duyệt tay</div></div></div>
+  <div class="grid g2"><div class="card"><h3>Theo chức năng</h3>${cd.map(([k,v])=>`<div style="margin:8px 0"><div class="row" style="justify-content:space-between;font-size:.86rem"><span>${k}</span><b>${v}</b></div><div class="hbar"><div style="width:${v/mx*100}%;background:var(--c1)"></div></div></div>`).join("")}</div>
+   <div class="card"><h3>Biện pháp an toàn đang bật</h3><ul class="sub" style="font-size:.86rem;padding-left:1.1em;margin:.3em 0 0"><li>Lọc ký tự ẩn, gỡ thẻ giả, giới hạn độ dài đầu vào</li><li>Đóng khung dữ liệu người dùng bằng thẻ mã ngẫu nhiên mỗi lượt</li><li>System prompt cố định ở máy chủ, có quy tắc an toàn ưu tiên cao nhất</li><li>Nhận diện mẫu tấn công (Việt có/không dấu, Anh): chặn hoặc bắt duyệt tay</li><li>Đầu ra JSON theo schema, kiểm giá trị, số tiền phải có trong tin; câu trả lời lộ hướng dẫn bị chặn, link lạ bị ẩn</li><li>Giới hạn lượt AI mỗi ngày theo tài khoản và theo IP</li></ul></div></div>
+  <div class="card"><h3>Lượt gần đây</h3>${aiRows(ds.slice(0,200),true)}</div>`+foot; }
 function pNhatKy(){ return `<div><div class="ph"><span class="chip">${ic("clip",30)}</span><h1>Nhật ký hoạt động</h1></div><p class="sub">Ai làm gì, lúc nào. Dùng để truy vết khi cần giải trình một con số.</p></div><div class="card">${logTbl(APP==="admin"?tatCaLog().slice(0,300):S.log)}</div>`+foot; }
 // ===== Màn hình tài khoản =====
 let AV={mode:"dang-nhap",email:""}, BAN=false, CHO_GUI=0;
@@ -1032,7 +1159,7 @@ function pAuth(){
   if(m==="dang-ky") f=`${oNhap("a_ten","Tên hộ kinh doanh","text",'autocomplete="organization" placeholder="vd: Shop thời trang Lan"')}${oNhap("a_email","Email","email",`autocomplete="email" value="${em}" placeholder="ban@vidu.com"`)}
     <div class="grid g2" style="gap:10px">${oNhap("a_mk","Mật khẩu","password",'autocomplete="new-password"')}${oNhap("a_mk2","Nhập lại mật khẩu","password",'autocomplete="new-password"')}</div>
     <p class="sub" style="font-size:.78rem;margin:0">Ít nhất 8 ký tự, có cả chữ và số.</p>
-    <label class="chk"><input type="checkbox" id="a_dongy"> Tôi hiểu Sổ Sách AI hỗ trợ ghi sổ và cảnh báo, không phải tư vấn thuế, không nộp tờ khai thay.</label>
+    <label class="chk"><input type="checkbox" id="a_dongy"><span>Tôi đồng ý <a href="#" data-act="dkxem">Điều khoản sử dụng</a>: Sổ Sách AI hỗ trợ ghi sổ và cảnh báo, không phải tư vấn thuế, không nộp tờ khai thay; AI có thể sai.</span></label>
     <button class="btn pri wide" data-act="a_dangky">${ic("check",20)}Đăng ký và nhận mã xác nhận</button>
     <div class="alinks"><a href="#" data-act="a_mode" data-m="dang-nhap">Đã có tài khoản? <b>Đăng nhập</b></a></div>`;
   if(m==="xac-nhan") f=`<p class="sub">Mã gồm 6 chữ số đã gửi tới <b>${em}</b>. ${LA_DEMO?"Mã có hiệu lực 10 phút.":"Mã có hiệu lực trong thời gian máy chủ cấu hình."} Không thấy thư thì xem mục Thư rác.</p>
@@ -1144,18 +1271,19 @@ async function xuLyAdmin(a,b){
   return false; }
 function logHT(hd,ct){ HT.log.unshift({t:new Date().toLocaleString("vi-VN"),ts:Date.now(),vt:"quan_tri",ai:ME&&ME.email,hd,ct:ct?JSON.stringify(ct):""}); HT.log=HT.log.slice(0,400); AUTH.luuHT(HT).catch(e=>toast(e.message)); }
 
-function tabbar(pages,cur){ const chinh=APP==="admin"?["quan-tri","tai-khoan","van-ban","nhat-ky"]:["tro-ly","tong-quan","cho-duyet","ket-noi"];
+function tabbar(pages,cur){ const chinh=APP==="admin"?["quan-tri","tai-khoan","nhat-ky-ai","nhat-ky"]:["tro-ly","tong-quan","cho-duyet","ket-noi"];
   const ten={"tong-quan":"Tổng quan","tro-ly":"Trợ lý","cho-duyet":"Duyệt","ket-noi":"Ngân hàng","quan-tri":"Bảng","tai-khoan":"Tài khoản","van-ban":"Văn bản","quy-tac":"Quy tắc","nhat-ky":"Nhật ký"};
   const khac=pages.filter(p=>!chinh.includes(p[0]));
   return `<nav class="tabbar" aria-label="Điều hướng chính">${chinh.map(k=>{ const p=pages.find(x=>x[0]===k); return `<a href="#${k}" ${k===cur?'aria-current="page"':""}>${ic(p[1],26)}<span>${ten[k]}</span>${k==="cho-duyet"&&cho().length?`<i class="cnt">${cho().length}</i>`:""}</a>`; }).join("")}
    <button data-act="menu" class="${khac.some(p=>p[0]===cur)?"on":""}" aria-label="Thêm mục">${ic("sliders",26)}<span>Thêm</span></button></nav>
    <div class="sheetbox" data-act="menu" role="dialog" aria-label="Các mục khác"><div class="sheetin">${khac.map(p=>`<a href="#${p[0]}" ${p[0]===cur?'aria-current="page"':""}>${ic(p[1],28)}<span>${p[2]}</span></a>`).join("")}<button class="sidebtn" data-act="doitheme" aria-label="Đổi giao diện sáng/tối">${ic(laToi()?"sun":"moon",20,"inl")}${laToi()?"Giao diện sáng":"Giao diện tối"}</button><button class="sidebtn" data-act="logout">${ic("out",20,"inl")}Đăng xuất</button></div></div>`; }
 let LASTPAGE="";
-const RENDER={"tong-quan":pTongQuan,"tro-ly":pTroLy,"cho-duyet":pChoDuyet,"so-sach":pSoSach,"giao-dich":pGiaoDich,"nhac-viec":pNhac,"ket-noi":pKetNoi,"hoi-dap":pHoiDap,"cai-dat":pCaiDat,"quan-tri":pQuanTri,"van-ban":pVanBan,"quy-tac":pQuyTac,"nhat-ky":pNhatKy,"tai-khoan":pTaiKhoan};
+const RENDER={"nhat-ky-ai":pNhatKyAI,"tong-quan":pTongQuan,"tro-ly":pTroLy,"cho-duyet":pChoDuyet,"so-sach":pSoSach,"giao-dich":pGiaoDich,"nhac-viec":pNhac,"ket-noi":pKetNoi,"hoi-dap":pHoiDap,"cai-dat":pCaiDat,"quan-tri":pQuanTri,"van-ban":pVanBan,"quy-tac":pQuyTac,"nhat-ky":pNhatKy,"tai-khoan":pTaiKhoan};
 
 function render(){
   const root=document.getElementById("root");
   if(!ME){ root.innerHTML=`<div class="${LASTPAGE!=="login"?"anim":""}"><div class="wrap" style="max-width:none">${pAuth()}</div></div>`; LASTPAGE="login"; document.querySelectorAll(".login>*").forEach((el,i)=>el.style.setProperty("--i",i)); petRender(); return; }
+  if(APP==="user"&&S&&S.cfg&&S.cfg.dk!==DK_VER){ root.innerHTML=`<div class="anim"><div class="wrap" style="max-width:760px">${pDongYDK()}</div></div>`; LASTPAGE="dk"; petRender(); return; }
   const pages=APP==="admin"?PAGES_ADMIN:PAGES_SELLER;
   let cur=location.hash.slice(1); if(!pages.some(p=>p[0]===cur)) cur=pages[0][0];
   const tq=tongQuan(1); let grp="", nav="";
@@ -1276,11 +1404,20 @@ async function gui(text){
 }
 document.addEventListener("change",e=>{ if(e.target&&e.target.id==="fanh"&&e.target.files&&e.target.files[0]) guiAnh(e.target.files[0]); });
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button,[data-act]"); if(!b) return; const a=b.dataset;
+  const b=e.target.closest("button,[data-act],[data-aiche]"); if(!b) return; const a=b.dataset;
   if(a.act&&(a.act.startsWith("a_")||a.act==="doimk")){ e.preventDefault(); xuLyAuth(a,b); return; }
   if(APP==="admin"&&(a.tksel!==undefined||["tktai","tkxn","tkluu"].includes(a.act))){ if(a.di){ location.hash="tai-khoan"; } xuLyAdmin(a,b); return; }
   if(a.act==="logout"){ (async()=>{ try{ log("Đăng xuất"); luu(); await AUTH.dangXuat(); }catch(err){} ME=null; S=null; AV={mode:"dang-nhap",email:""}; TK_SEL=""; history.replaceState(null,"",location.pathname+location.search); render(); })(); return; }
   else if(a.act==="mau"){ napMau(); toast("Đã nạp dữ liệu mẫu"); location.hash="tong-quan"; render(); }
+  else if(a.act==="aisoat"){ const ds=S.tx.filter(t=>t.nguon==="sao_ke"&&t.so_tien>0&&!t.ai&&!t.quen); b.disabled=true; b.textContent="AI đang soát…";
+    aiSoatTienVao(ds).then(k=>{ if(!k){ toast("Chưa gọi được AI, vẫn giữ kết quả bộ quy tắc."); render(); } }); }
+  else if(a.act==="dkxem"){ e.preventDefault(); moDieuKhoan(); }
+  else if(a.act==="dkdongy"){ const ok=["dk1","dk2","dk3"].every(id=>document.getElementById(id)?.checked); if(!ok){ toast("Bạn cần đánh dấu cả 3 ô xác nhận."); return; }
+    const che=(document.querySelector('input[name="aiche"]:checked')||{}).value||"tu_ghi";
+    S.cfg.dk=DK_VER; S.cfg.dk_luc=new Date().toISOString(); S.cfg.ai_che_do=che; log("Đồng ý điều khoản",{phien_ban:DK_VER,che_do_ai:che}); luu();
+    if(AUTH.dongYDK) AUTH.dongYDK(DK_VER).catch(()=>{}); render(); toast("Cảm ơn bạn. Bắt đầu ghi sổ thôi!"); }
+  else if(a.aiche){ S.cfg.ai_che_do=a.aiche; log("Đổi chế độ xác nhận AI",{che_do:a.aiche}); luu(); render(); toast(AI_CHE[a.aiche][0]); }
+  else if(a.act==="ainap"){ AI_NK.nap=0; napNhatKyAI(true); }
   else if(a.act==="gui"){ gui(document.getElementById("o").value); }
   else if(a.act==="anh"){ const f=document.getElementById("fanh"); if(f){ f.value=""; f.click(); } }
   else if(a.act==="mic"){ batMic(); }
@@ -1332,7 +1469,7 @@ document.addEventListener("click",e=>{
   else if(a.act==="reset"){ if(b.dataset.confirm){ S=moi(); S.cfg.ten=ME.ten_ho||""; apDungCfg(); log("Xóa dữ liệu sổ"); luu(); history.replaceState(null,"",location.pathname+location.search); render(); toast("Đã đặt lại demo"); } else { b.dataset.confirm="1"; b.textContent="Bấm lần nữa để xác nhận xóa"; } }
   else if(a.act==="luutk"){ ["ban_hang","nhap_hang","ca_nhan"].forEach(l=>HT.tk[l]=document.getElementById("tk_"+l).value.split(",").map(x=>x.trim().toLowerCase()).filter(Boolean)); log("Sửa từ khóa"); luu(); toast("Đã lưu từ khóa"); render(); }
   else if(a.act==="mdtk"){ HT.tk=JSON.parse(JSON.stringify(TK_MD)); logHT("Khôi phục từ khóa mặc định"); luu(); render(); }
-  else if(a.act==="duyetnhanh"){ const doan=cho().filter(t=>t.tt==="cho_duyet"&&t.loai!=="khac"); doan.forEach(t=>{ t.tt="da_ghi"; t.tc=1; }); log("Duyệt nhanh",{so_gd:doan.length}); luu(); toast(`Đã ghi sổ ${doan.length} khoản`); render(); }
+  else if(a.act==="duyetnhanh"){ const doan=cho().filter(t=>t.tt==="cho_duyet"&&t.loai!=="khac"&&!t.lech&&!(t.ai&&t.ai.nghi)); doan.forEach(t=>{ t.tt="da_ghi"; t.tc=1; }); log("Duyệt nhanh",{so_gd:doan.length}); luu(); toast(`Đã ghi sổ ${doan.length} khoản`); render(); }
   else if(a.knsel!==undefined){ KN_SEL=a.knsel; render(); if(KN_SEL) setTimeout(()=>document.getElementById("knbox")?.scrollIntoView({behavior:"smooth",block:"center"}),60); }
   else if(a.kncach){ const [k,c]=a.kncach.split(":"); S.kn[k].cach=c; luu(); render(); }
   else if(a.knbat){ const k=a.knbat; const dy=document.getElementById("dongy"); if(dy&&!dy.checked){ toast("Hãy tích ô đồng ý trước khi cấp quyền"); dy.closest(".consent").classList.add("nhac"); return; } S.kn[k].capLuc=nowStr(); Object.assign(S.kn[k],{on:true,cach:"api"}); log("Kết nối",{nguon:knSrc(k)[1]}); const kq=dongBo(k); luu(); render(); toast(`Đã kết nối ${knSrc(k)[1]}: ${kq.da_ghi} tự ghi, ${kq.cho_duyet} chờ duyệt`); }
@@ -1415,7 +1552,8 @@ async function hoiBeSo(cau){ cau=String(cau||"").trim(); if(!cau||PET_HOI) retur
   try{ if(!HD_URL) throw new Error("chưa cấu hình máy chủ"); const ve=await veAI(); const ctl=new AbortController(); const h=setTimeout(()=>ctl.abort(),25000);
     const r=await fetch(HD_URL,{method:"POST",signal:ctl.signal,headers:{"Content-Type":"application/json","Authorization":"Bearer "+ve,"apikey":CFG_SB.supabaseAnonKey},
       body:JSON.stringify({cau,lich_su:S.petchat.slice(-9,-1),tai_lieu:taiLieuHD(cau),ngu_canh:nguCanhHD()})});
-    clearTimeout(h); const j=await r.json(); if(!j.ok) throw new Error(j.loi||"lỗi"); tl=j.tra_loi;
+    clearTimeout(h); const j=await r.json(); if(!j.ok){ aiLog({ham:"hoi-dap",che_do:"hoi_dap",ket_qua:j.het_luot?"het_luot":"loi"}); throw new Error(j.loi||"lỗi"); } tl=j.tra_loi;
+    const at=j.an_toan||{}; aiLog({ham:"hoi-dap",che_do:"hoi_dap",model:j.model,ms:j.ms,ket_qua:at.chan?"chan":(at.diem||0)>0?"nghi_ngo":"ok",diem_injection:at.diem||0,dau_hieu:at.dau_hieu||[]});
   }catch(err){ console.warn("Bé Sổ hỏi đáp lỗi:",err); tl=hdDuPhong(cau); var loiHD=true; }
   PET_HOI=false; S.petchat.push({me:false,t:tl}); if(S.petchat.length>60) S.petchat=S.petchat.slice(-60); luu();
   petFx(typeof loiHD!=="undefined"&&loiHD?"buon":"vui",loiHD?2600:1600); }
